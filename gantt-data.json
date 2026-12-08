@@ -2197,7 +2197,7 @@
     },
     {
       "id": "p1203",
-      "name": "Inventory Command Centre",
+      "name": "Inventory Command Centre (Phase1)",
       "goal": "Business Ops",
       "level": "Operations",
       "status": "done",
@@ -2270,7 +2270,37 @@
           "notes": "Starter template task — edit name, dates, owner, and status as needed."
         }
       ]
+    },
+    {
+      "id": "p1217",
+      "name": "KSA Warehouse integration layer",
+      "goal": "Omnichannel",
+      "level": "Integration Layer",
+      "notes": "Removing dependency from Vinculum",
+      "status": "inprogress",
+      "start": "2026-12-08",
+      "end": "2027-02-06",
+      "owner": "Ops / Tech",
+      "resource": "Muzammil",
+      "priority": "medium",
+      "progress": 30,
+      "tasks": []
+    },
+    {
+      "id": "p1218",
+      "name": "Inventory Command Centre (Phase 2)",
+      "goal": "Business Intel",
+      "level": "Reporting",
+      "notes": "",
+      "status": "planned",
+      "start": "2026-12-08",
+      "end": "2027-02-06",
+      "owner": "",
+      "resource": "",
+      "priority": "medium",
+      "progress": 0,
+      "tasks": []
     }
   ],
-  "savedAt": "2026-12-08T12:50:24.409Z"
+  "savedAt": "2026-12-08T12:52:57.873Z"
 }
