@@ -19,50 +19,50 @@
           "id": "p1002",
           "name": "Scope & requirements confirmed",
           "owner": "",
-          "status": "backlog",
+          "status": "done",
           "start": "2026-09-01",
           "end": "2026-09-15",
-          "progress": 0,
+          "progress": 100,
           "notes": "Starter template task — edit name, dates, owner, and status as needed."
         },
         {
           "id": "p1003",
           "name": "Design / planning",
           "owner": "",
-          "status": "backlog",
+          "status": "done",
           "start": "2026-09-15",
           "end": "2026-09-29",
-          "progress": 0,
+          "progress": 100,
           "notes": "Starter template task — edit name, dates, owner, and status as needed."
         },
         {
           "id": "p1004",
           "name": "Build / execution",
           "owner": "",
-          "status": "backlog",
+          "status": "done",
           "start": "2026-09-29",
           "end": "2026-10-13",
-          "progress": 0,
+          "progress": 100,
           "notes": "Starter template task — edit name, dates, owner, and status as needed."
         },
         {
           "id": "p1005",
           "name": "Testing / QA",
           "owner": "",
-          "status": "backlog",
+          "status": "inprogress",
           "start": "2026-10-13",
           "end": "2026-10-27",
-          "progress": 0,
+          "progress": 50,
           "notes": "Starter template task — edit name, dates, owner, and status as needed."
         },
         {
           "id": "p1006",
           "name": "Stakeholder review & sign-off",
           "owner": "",
-          "status": "backlog",
+          "status": "inprogress",
           "start": "2026-10-27",
           "end": "2026-11-10",
-          "progress": 0,
+          "progress": 70,
           "notes": "Starter template task — edit name, dates, owner, and status as needed."
         },
         {
@@ -2272,5 +2272,5 @@
       ]
     }
   ],
-  "savedAt": "2026-12-08T12:16:16.474Z"
+  "savedAt": "2026-12-08T12:18:43.072Z"
 }
