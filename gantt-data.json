@@ -95,7 +95,7 @@
           "id": "p1009",
           "name": "Scope & requirements confirmed",
           "owner": "",
-          "status": "backlog",
+          "status": "done",
           "start": "2026-08-03",
           "end": "2026-08-12",
           "progress": 0,
@@ -105,7 +105,7 @@
           "id": "p1010",
           "name": "Design / planning",
           "owner": "",
-          "status": "backlog",
+          "status": "done",
           "start": "2026-08-12",
           "end": "2026-08-21",
           "progress": 0,
@@ -115,7 +115,7 @@
           "id": "p1011",
           "name": "Build / execution",
           "owner": "",
-          "status": "backlog",
+          "status": "inprogress",
           "start": "2026-08-21",
           "end": "2026-08-30",
           "progress": 0,
@@ -240,7 +240,7 @@
       "owner": "Tech",
       "resource": "",
       "priority": "medium",
-      "progress": 50,
+      "progress": 75,
       "notes": "Replacement of Power BI to be replaced with new visualisation and business intel dashboards",
       "tasks": [
         {
@@ -2272,5 +2272,5 @@
       ]
     }
   ],
-  "savedAt": "2026-12-08T12:18:43.072Z"
+  "savedAt": "2026-12-08T12:19:54.146Z"
 }
