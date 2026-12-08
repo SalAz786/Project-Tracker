@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In Progress Project Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#131A2B;
+    --ink-soft:#4A5268;
+    --surface:#F5F6F8;
+    --card:#FFFFFF;
+    --line:#E2E5EB;
+    --line-strong:#CBD1DC;
+    --accent:#3452FF;
+    --accent-soft:#E9EDFF;
+    --aurora-red:#B93A32;
+    --st-backlog:#8891A6;
+    --st-backlog-bg:#EEF0F3;
+    --st-planned:#B8790C;
+    --st-planned-bg:#FBF0DC;
+    --st-progress:#3452FF;
+    --st-progress-bg:#E9EDFF;
+    --st-done:#158A4A;
+    --st-done-bg:#E3F5EA;
+    --danger:#D6423E;
+    --danger-bg:#FCE9E8;
+    --radius:10px;
+    --font-display:'Barlow Condensed',sans-serif;
+    --font-body:'Manrope',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+    --label-width:300px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--aurora-red);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;}
+  .app{max-width:1400px;margin:0 auto;padding:28px 32px 80px;}
+  .content-card{background:var(--card);border-radius:16px;padding:22px 24px 26px;box-shadow:0 12px 32px rgba(0,0,0,.18);}
+
+  /* ---------- Header ---------- */
+  .topbar{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:6px 130px 22px 4px;margin-bottom:6px;}
+  .brand-mark{position:absolute;top:-6px;right:0;flex-shrink:0;}
+  .brand-mark img{height:40px;width:auto;display:block;}
+  .eyebrow{font-family:var(--font-display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#F3C6C2;font-weight:600;margin:0 0 6px;}
+  h1{font-family:var(--font-display);font-weight:600;font-size:32px;letter-spacing:.01em;margin:0;text-transform:uppercase;color:#fff;}
+  h1[contenteditable]{outline:none;border-bottom:2px dashed transparent;cursor:text;}
+  h1[contenteditable]:hover{border-bottom-color:rgba(255,255,255,.45);}
+
+  .toolbar{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:22px;background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.14);}
+
+  .btn{font-family:var(--font-body);font-weight:600;font-size:13.5px;border-radius:8px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:border-color .15s, background .15s, transform .1s;}
+  .btn:hover{border-color:var(--ink-soft);}
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .btn-primary:hover{background:#0A0F1D;}
+  .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn-accent:hover{background:#2540DB;}
+  .btn-ghost{background:transparent;border-color:transparent;color:var(--ink-soft);padding:9px 10px;}
+  .btn-ghost:hover{background:var(--line);color:var(--ink);}
+  .btn-danger{color:var(--danger);}
+  .btn-danger:hover{background:var(--danger-bg);border-color:var(--danger);}
+  .btn-xs{padding:4px 8px;font-size:11.5px;border-radius:6px;}
+  .btn-sm{padding:6px 10px;font-size:12.5px;}
+  .btn:disabled{cursor:not-allowed;}
+  .icon-btn{border:none;background:transparent;color:var(--ink-soft);cursor:pointer;padding:3px 5px;border-radius:5px;font-size:13px;line-height:1;}
+  .icon-btn:hover{background:var(--line);color:var(--ink);}
+
+  /* ---------- Stats strip ---------- */
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+  .stat{flex:1;min-width:120px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+  .stat .num{font-family:var(--font-display);font-size:26px;font-weight:600;color:var(--ink);line-height:1;}
+  .stat .lbl{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-top:4px;}
+  .stat.st-done .num{color:var(--st-done);}
+  .stat.st-inprogress .num{color:var(--st-progress);}
+  .stat.st-backlog .num{color:var(--st-backlog);}
+
+  /* ---------- Filters ---------- */
+  .filters-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line);}
+  .search{font-family:var(--font-body);font-size:13px;border:1px solid var(--line-strong);border-radius:8px;padding:8px 12px;background:var(--card);min-width:220px;flex:1;}
+  .search:focus{outline:none;border-color:var(--accent);}
+  select.filter-select{font-family:var(--font-body);font-size:13px;border:1px solid var(--line-strong);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);cursor:pointer;}
+  .hint-note{font-size:12px;color:var(--ink-soft);}
+
+  /* ---------- Pills / tags ---------- */
+  .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:100px;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;}
+  .pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;}
+  .pill-backlog{background:var(--st-backlog-bg);color:var(--st-backlog);}
+  .pill-planned{background:var(--st-planned-bg);color:var(--st-planned);}
+  .pill-inprogress{background:var(--st-progress-bg);color:var(--st-progress);}
+  .pill-done{background:var(--st-done-bg);color:var(--st-done);}
+  .tag{font-family:var(--font-mono);font-size:10px;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);padding:1px 7px;border-radius:6px;}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--ink-soft);border:1.5px dashed var(--line-strong);border-radius:var(--radius);background:var(--surface);}
+  .empty h3{font-family:var(--font-display);color:var(--ink);margin:0 0 6px;text-transform:uppercase;}
+  .empty p{margin:0 0 18px;font-size:13.5px;}
+
+  /* =====================================================
+     GANTT
+  ======================================================= */
+  .gantt-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+
+  .gantt-ruler{display:flex;border-bottom:1px solid var(--line-strong);background:var(--surface);position:sticky;top:0;z-index:3;}
+  .gantt-ruler .label-spacer{width:var(--label-width);flex-shrink:0;border-right:1px solid var(--line-strong);}
+  .gantt-ruler .months{flex:1;display:grid;grid-template-columns:repeat(12,1fr);}
+  .gantt-ruler .month-cell{text-align:center;padding:9px 0;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--ink-soft);border-left:1px solid var(--line);}
+  .gantt-ruler .month-cell:first-child{border-left:none;}
+
+  .gantt-row{display:flex;border-bottom:1px solid var(--line);position:relative;}
+  .gantt-row:last-child{border-bottom:none;}
+  .gantt-row.project-row{background:var(--card);}
+  .gantt-row.project-row:hover{background:var(--surface);}
+  .gantt-row.task-row{background:#FBFBFC;}
+  .gantt-row.task-row:hover{background:var(--accent-soft);}
+  .gantt-row.add-task-row{background:#FBFBFC;}
+
+  .row-label{width:var(--label-width);flex-shrink:0;border-right:1px solid var(--line-strong);padding:10px 12px;display:flex;flex-direction:column;gap:4px;justify-content:center;}
+  .row-label.task-label{padding-left:34px;}
+  .label-top{display:flex;align-items:center;gap:6px;}
+  .chevron{border:none;background:transparent;cursor:pointer;color:var(--ink-soft);font-size:11px;width:16px;flex-shrink:0;padding:0;}
+  .chevron:hover{color:var(--ink);}
+  .row-title{font-weight:600;font-size:13px;line-height:1.3;}
+  .row-title.task-title{font-weight:500;font-size:12.5px;}
+  .label-meta{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+  .label-meta .owner-txt{font-size:11px;color:var(--ink-soft);}
+  .label-actions{display:flex;gap:3px;margin-left:auto;opacity:0;transition:opacity .1s;}
+  .gantt-row:hover .label-actions{opacity:1;}
+  .task-count-badge{font-family:var(--font-mono);font-size:10px;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:100px;}
+  .deadline-badge{font-family:var(--font-mono);font-size:10px;color:var(--aurora-red);background:#FCEBE9;border:1px solid #F2C8C4;padding:1px 6px;border-radius:100px;white-space:nowrap;}
+  .gh-group{display:inline-flex;gap:8px;padding-left:8px;margin-left:4px;border-left:1px solid var(--line);}
+  .gh-status{font-family:var(--font-mono);font-size:11px;color:#FDEBEA;opacity:.9;margin:-6px 0 14px 2px;}
+  .gh-status strong{color:#fff;}
+  .gh-status.ok{color:#E3F5EA;}
+  .gh-status.err{color:#FFD9D6;}
+
+  .row-track{flex:1;position:relative;min-height:52px;background-image:repeating-linear-gradient(to right, transparent, transparent calc(100%/12 - 1px), var(--line) calc(100%/12 - 1px), var(--line) calc(100%/12));}
+  .task-row .row-track{min-height:40px;}
+  .gantt-bar{position:absolute;top:50%;transform:translateY(-50%);height:26px;border-radius:7px;display:flex;align-items:center;padding:0 9px;overflow:hidden;box-shadow:0 1px 2px rgba(19,26,43,.1);cursor:pointer;border:1px solid rgba(0,0,0,.06);}
+  .task-row .gantt-bar{height:18px;}
+  .gantt-bar:hover{filter:brightness(1.05);}
+  .gantt-bar .bar-progress{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.32);}
+  .gantt-bar .bar-label{position:relative;z-index:2;font-size:11.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 1px rgba(0,0,0,.12);}
+  .task-row .gantt-bar .bar-label{font-size:10.5px;font-weight:500;}
+  .bar-backlog{background:var(--st-backlog);}
+  .bar-planned{background:var(--st-planned);}
+  .bar-inprogress{background:var(--st-progress);}
+  .bar-done{background:var(--st-done);}
+  .no-dates-note{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);font-style:italic;}
+
+  .today-line{position:absolute;top:0;bottom:0;width:2px;background:var(--danger);z-index:2;}
+  .today-line::after{content:'TODAY';position:absolute;top:2px;left:5px;font-family:var(--font-mono);font-size:8.5px;font-weight:700;color:var(--danger);letter-spacing:.04em;white-space:nowrap;}
+
+  .add-task-row .row-label{padding-left:34px;}
+  .add-task-btn{font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;text-align:left;}
+  .add-task-btn:hover{text-decoration:underline;}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{position:fixed;inset:0;background:rgba(19,26,43,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--card);border-radius:14px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(19,26,43,.25);}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);}
+  .modal-head h2{font-family:var(--font-display);font-size:20px;margin:0;text-transform:uppercase;}
+  .modal-body{padding:22px 24px;display:flex;flex-direction:column;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:12px;font-weight:600;color:var(--ink-soft);}
+  .field-row{display:flex;gap:14px;}
+  .field-row .field{flex:1;}
+  input[type=text],input[type=date],input[type=number],input[type=url],textarea,select{font-family:var(--font-body);font-size:13.5px;border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;background:var(--surface);color:var(--ink);width:100%;}
+  textarea{resize:vertical;min-height:56px;font-family:var(--font-body);}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);background:var(--card);}
+  input[type=range]{width:100%;accent-color:var(--accent);}
+  .range-val{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+  .status-radio-group{display:flex;gap:8px;flex-wrap:wrap;}
+  .status-radio{font-family:var(--font-mono);font-size:11.5px;font-weight:600;padding:7px 12px;border-radius:100px;border:1.5px solid var(--line-strong);cursor:pointer;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.03em;}
+  .status-radio.sel-backlog.selected{background:var(--st-backlog);border-color:var(--st-backlog);color:#fff;}
+  .status-radio.sel-planned.selected{background:var(--st-planned);border-color:var(--st-planned);color:#fff;}
+  .status-radio.sel-inprogress.selected{background:var(--st-progress);border-color:var(--st-progress);color:#fff;}
+  .status-radio.sel-done.selected{background:var(--st-done);border-color:var(--st-done);color:#fff;}
+  .modal-foot{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-top:1px solid var(--line);}
+  .hint{font-size:11.5px;color:var(--ink-soft);}
+  .confirm-box{max-width:400px;}
+  .confirm-box .modal-body{padding-top:8px;}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:9px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:100;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  footer.hint-footer{margin-top:26px;font-size:12px;color:rgba(255,255,255,.8);text-align:center;}
+  footer.hint-footer code{font-family:var(--font-mono);background:rgba(255,255,255,.16);color:#fff;padding:1px 5px;border-radius:4px;}
+
+  @media print{
+    .toolbar,.filters-row,.label-actions,.add-task-row{display:none !important;}
+    body{background:#fff;}
+  }
+  @media (max-width:900px){
+    :root{--label-width:200px;}
+    .app{padding:18px 14px 60px;}
+    h1{font-size:24px;}
+    .field-row{flex-direction:column;}
+    .topbar{padding:20px 90px 20px 18px;}
+    .brand-mark img{height:28px;}
+    .toolbar{justify-content:flex-start;}
+    .stats{flex-direction:column;}
+    .gantt-wrap{overflow-x:auto;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div>
+      <h1 id="trackerTitle" contenteditable="true" spellcheck="false">In Progress Project Tracker</h1>
+    </div>
+    <div class="brand-mark">
+      <img src="data:image/png;base64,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" alt="SQUATWOLF">
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn btn-ghost" id="exportBtn" title="Export data as JSON">Export</button>
+    <button class="btn btn-ghost" id="importBtn" title="Import data from JSON">Import</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none">
+    <button class="btn btn-ghost" id="printBtn" title="Print or save as PDF">Present / Print</button>
+    <button class="btn btn-ghost" id="expandAllBtn">Expand all</button>
+    <button class="btn btn-ghost" id="collapseAllBtn">Collapse all</button>
+    <span class="gh-group">
+      <button class="btn btn-ghost" id="ghSettingsBtn" title="Connect / configure GitHub repo">⚙ GitHub</button>
+      <button class="btn btn-ghost" id="ghLoadBtn" title="Pull the latest saved data from GitHub">⇩ Load latest</button>
+      <button class="btn btn-ghost" id="ghSyncBtn" title="Push current changes to GitHub">⇪ Sync to GitHub</button>
+    </span>
+    <button class="btn btn-accent" id="addProjectBtn">+ Add project</button>
+  </div>
+  <div class="gh-status" id="ghStatus">Not connected to GitHub — click <strong>⚙ GitHub</strong> to connect this tracker to a repo.</div>
+
+  <div class="content-card">
+
+    <div class="stats" id="statsRow"></div>
+
+    <div class="filters-row">
+      <input type="text" class="search" id="searchInput" placeholder="Search projects, tasks, owners…">
+      <select class="filter-select" id="ownerFilter"><option value="">All owners</option></select>
+      <span class="hint-note">Showing 2026 — project bars use real dates from your spreadsheet; task bars use whatever dates you set.</span>
+    </div>
+
+    <div id="ganttView"></div>
+  </div>
+
+  <footer class="hint-footer">Data lives in this browser tab for the session — use <code>Export</code> before closing to save your work, and <code>Import</code> to restore it later. Click any project or task row to edit it. Task lists start empty — add the real tasks yourselves; nothing here has been invented.</footer>
+</div>
+
+<!-- Project Modal -->
+<div class="modal-overlay" id="projectModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="projectModalTitle">Add project</h2>
+      <button class="btn btn-ghost" id="projectModalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Project name</label>
+        <input type="text" id="pf_name" placeholder="e.g. Klaviyo / CRM Migration">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Goal</label>
+          <input type="text" id="pf_goal" placeholder="e.g. OmniChannel">
+        </div>
+        <div class="field">
+          <label>Level</label>
+          <input type="text" id="pf_level" placeholder="e.g. Business Intel">
+        </div>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="pf_notes" placeholder="Context, blockers, decisions needed…"></textarea>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <div class="status-radio-group" id="pStatusRadioGroup">
+          <div class="status-radio sel-backlog" data-status="backlog">Backlog</div>
+          <div class="status-radio sel-planned" data-status="planned">Planned</div>
+          <div class="status-radio sel-inprogress" data-status="inprogress">In progress</div>
+          <div class="status-radio sel-done" data-status="done">Done</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Start date</label>
+          <input type="date" id="pf_start">
+        </div>
+        <div class="field">
+          <label>End date</label>
+          <input type="date" id="pf_end">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Owner (dept/team)</label>
+          <input type="text" id="pf_owner" placeholder="e.g. Tech / Finance">
+        </div>
+        <div class="field">
+          <label>Resource(s)</label>
+          <input type="text" id="pf_resource" placeholder="e.g. Furqan / Makhdoom">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Priority</label>
+          <select id="pf_priority">
+            <option value="high">P1 — High</option>
+            <option value="medium" selected>P2 — Medium</option>
+            <option value="low">P3 — Low</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Progress — <span class="range-val" id="pf_progress_val">0%</span></label>
+          <input type="range" id="pf_progress" min="0" max="100" step="5" value="0">
+          <span class="hint" style="margin-top:2px;">Moving this updates Status above automatically — click a Status pill directly to override.</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-danger" id="projectDeleteBtn" style="display:none;">Delete project</button>
+      <span class="hint" id="projectModalHint"></span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="projectCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="projectSaveBtn">Save project</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Task Modal -->
+<div class="modal-overlay" id="taskModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="taskModalTitle">Add task</h2>
+      <button class="btn btn-ghost" id="taskModalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Task name</label>
+        <input type="text" id="tf_name" placeholder="e.g. Draft migration mapping doc">
+      </div>
+      <div class="field">
+        <label>Owner</label>
+        <input type="text" id="tf_owner" placeholder="e.g. Furqan">
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <div class="status-radio-group" id="tStatusRadioGroup">
+          <div class="status-radio sel-backlog" data-status="backlog">Backlog</div>
+          <div class="status-radio sel-planned" data-status="planned">Planned</div>
+          <div class="status-radio sel-inprogress" data-status="inprogress">In progress</div>
+          <div class="status-radio sel-done" data-status="done">Done</div>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Start date</label>
+          <input type="date" id="tf_start">
+        </div>
+        <div class="field">
+          <label>End date</label>
+          <input type="date" id="tf_end">
+        </div>
+      </div>
+      <div class="field">
+        <label>Progress — <span class="range-val" id="tf_progress_val">0%</span></label>
+        <input type="range" id="tf_progress" min="0" max="100" step="5" value="0">
+        <span class="hint" style="margin-top:2px;">Moving this updates Status above automatically — click a Status pill directly to override.</span>
+      </div>
+      <div class="field">
+        <label>Notes (optional)</label>
+        <textarea id="tf_notes" placeholder="Anything worth flagging"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-danger" id="taskDeleteBtn" style="display:none;">Delete task</button>
+      <span class="hint" id="taskModalHint"></span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="taskCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="taskSaveBtn">Save task</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete confirm modal (projects only) -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal confirm-box">
+    <div class="modal-head">
+      <h2>Delete project?</h2>
+      <button class="btn btn-ghost" id="confirmCloseBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-size:13.5px;color:var(--ink-soft);">This removes <strong id="confirmProjectName"></strong> and all of its tasks. This can't be undone.</p>
+    </div>
+    <div class="modal-foot" style="justify-content:flex-end;">
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-primary btn-danger" id="confirmDeleteBtn" style="background:var(--danger);border-color:var(--danger);color:#fff;">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub Sync settings modal -->
+<div class="modal-overlay" id="ghModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>GitHub sync settings</h2>
+      <button class="btn btn-ghost" id="ghModalCloseBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.5;">
+        This stores the tracker's data (not this HTML page) as a JSON file in a GitHub repo of your choice, using GitHub's API directly from your browser. <strong>Load latest</strong> pulls that file down; <strong>Sync to GitHub</strong> pushes your current changes up. Host this HTML file itself on GitHub Pages (or anywhere) and point everyone on the team at the same repo/file — each person needs their own token with write access to sync, and the last sync wins (no automatic merge), so it's best if only one person syncs at a time.
+      </p>
+      <div class="field-row">
+        <div class="field">
+          <label>Repo owner</label>
+          <input type="text" id="gh_owner" placeholder="e.g. squatwolf">
+        </div>
+        <div class="field">
+          <label>Repo name</label>
+          <input type="text" id="gh_repo" placeholder="e.g. project-tracker">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Branch</label>
+          <input type="text" id="gh_branch" placeholder="main" value="main">
+        </div>
+        <div class="field">
+          <label>Data file path</label>
+          <input type="text" id="gh_path" placeholder="gantt-data.json" value="gantt-data.json">
+        </div>
+      </div>
+      <div class="field">
+        <label>Personal access token (fine-grained, with Contents read/write on this repo)</label>
+        <input type="password" id="gh_token" placeholder="ghp_...">
+      </div>
+      <p style="margin:0;font-size:11.5px;color:var(--ink-soft);line-height:1.5;">
+        Your token is saved only in this browser's local storage — it is never written into this HTML file, so it won't be shared if you send this file to someone else. Each teammate pastes their own token into their own browser.
+      </p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="ghDisconnectBtn">Disconnect</button>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="ghModalCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="ghSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  const STATUS_META = {
+    backlog:{label:"Backlog", pillClass:"pill-backlog", barClass:"bar-backlog"},
+    planned:{label:"Planned", pillClass:"pill-planned", barClass:"bar-planned"},
+    inprogress:{label:"In progress", pillClass:"pill-inprogress", barClass:"bar-inprogress"},
+    done:{label:"Done", pillClass:"pill-done", barClass:"bar-done"},
+  };
+
+  let idCounter = 1000;
+  function cid(){ idCounter++; return "p"+idCounter; }
+
+  const YEAR = 2026;
+  const RANGE_START = new Date(YEAR,0,1);
+  const RANGE_END = new Date(YEAR+1,0,1);
+  const RANGE_DAYS = (RANGE_END - RANGE_START) / 86400000;
+
+  let projects = [
+    {id:cid(),name:"IRIS Finance",goal:"OmniChannel",level:"Business Intel",status:"inprogress",start:"2026-09-01",end:"2026-11-27",owner:"Tech / Finance",resource:"",priority:"high",progress:60,notes:"(Proposed timeline — scope with Finance.)",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-09-01",end:"2026-09-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-09-15",end:"2026-09-29",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-09-29",end:"2026-10-13",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-10-13",end:"2026-10-27",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-10-27",end:"2026-11-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-11-10",end:"2026-11-27",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"RISE AI Reconciliation",goal:"OmniChannel",level:"Business Intel",status:"inprogress",start:"2026-08-03",end:"2026-09-28",owner:"Finance (Kavin)",resource:"",priority:"high",progress:85,notes:"Get Kavin to look into reconciliation with Finance. (Proposed timeline.)",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-08-03",end:"2026-08-12",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-08-12",end:"2026-08-21",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-08-21",end:"2026-08-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-08-30",end:"2026-09-08",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-09-08",end:"2026-09-17",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-17",end:"2026-09-28",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"ECom Franchise Setup",goal:"OmniChannel",level:"Franchise Expansion & Integration",status:"inprogress",start:"2026-02-02",end:"2026-10-31",owner:"Ecom",resource:"Makhdoom / Owais / Muzammil",priority:"high",progress:10,notes:"Targeted Go Live of October",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-02-02",end:"2026-03-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-19",end:"2026-05-03",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-03",end:"2026-06-17",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-17",end:"2026-08-01",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-08-01",end:"2026-09-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-15",end:"2026-10-31",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Power BI Review & Replacement",goal:"OmniChannel",level:"Business Intel",status:"inprogress",start:"2026-02-02",end:"2026-12-31",owner:"Tech",resource:"",priority:"medium",progress:50,notes:"Replacement of Power BI to be replaced with new visualisation and business intel dashboards",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-02-02",end:"2026-03-29",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-29",end:"2026-05-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-23",end:"2026-07-17",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-17",end:"2026-09-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-09-10",end:"2026-11-04",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-11-04",end:"2026-12-31",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Phase 1 — AWS infra + microservices architecture + Shopify data syncing",goal:"OmniChannel",level:"Integration Layer",status:"done",start:"2026-01-15",end:"2026-09-25",owner:"Tech",resource:"Owais / Furqan / Muzammil",priority:"high",progress:100,notes:"Integration Foundation/Infra. Paginated Shopify sync, SyncCursorManager, CatalogMetafield. 2 stores connected.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-01-15",end:"2026-02-26",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-02-26",end:"2026-04-09",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-04-09",end:"2026-05-21",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-05-21",end:"2026-07-02",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-02",end:"2026-08-13",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-13",end:"2026-09-25",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Phase 2 — Market Pricing + Admin Panel + Product Sync Engine, Back in stock",goal:"OmniChannel",level:"Integration Layer",status:"inprogress",start:"2026-04-21",end:"2026-09-15",owner:"Tech",resource:"Furqan / Makhdoom",priority:"high",progress:90,notes:"Pick integration for back-in-stock. 6 GCC markets, draft/publish, price list push.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-04-21",end:"2026-05-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-05-15",end:"2026-06-08",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-06-08",end:"2026-07-02",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-02",end:"2026-07-26",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-26",end:"2026-08-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-19",end:"2026-09-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Data Migration to Shopify",goal:"OmniChannel",level:"Business Intel",status:"inprogress",start:"2026-06-29",end:"2026-08-31",owner:"Tech",resource:"Muzammil",priority:"high",progress:85,notes:"",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-06-29",end:"2026-07-09",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-07-09",end:"2026-07-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-07-19",end:"2026-07-29",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-29",end:"2026-08-08",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-08-08",end:"2026-08-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-18",end:"2026-08-31",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Trading Template",goal:"OmniChannel",level:"Business Intel",status:"inprogress",start:"2026-06-29",end:"2026-11-21",owner:"Tech",resource:"",priority:"high",progress:50,notes:"",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-06-29",end:"2026-07-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-07-23",end:"2026-08-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-08-16",end:"2026-09-09",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-09-09",end:"2026-10-03",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-10-03",end:"2026-10-27",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-10-27",end:"2026-11-21",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Banking Integrations",goal:"ERP Implementation",level:"Banking Integration",status:"inprogress",start:"2026-09-01",end:"2026-12-18",owner:"Tech / Finance",resource:"Owais / Muzammil",priority:"low",progress:10,notes:"Integrate existing and future business bank accounts so incoming payments are automatically reconciled and posted into SAP. (Proposed timeline — depends on SAP/Backbone integration via AlphaPro Phase 2.)",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-09-01",end:"2026-09-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-09-19",end:"2026-10-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-10-07",end:"2026-10-25",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-10-25",end:"2026-11-12",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-11-12",end:"2026-11-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-11-30",end:"2026-12-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"ALAAN Expense Integration",goal:"ERP Implementation",level:"Expense Posting & Reconcilation",status:"inprogress",start:"2026-09-01",end:"2026-10-30",owner:"Tech / Finance",resource:"Owais / Muzammil",priority:"medium",progress:20,notes:"Integration to ALAAN expense management — expenses incurred are automatically posted into SAP. (Proposed timeline — depends on SAP/Backbone integration via AlphaPro Phase 2.)",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-09-01",end:"2026-09-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-09-10",end:"2026-09-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-09-19",end:"2026-09-28",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-09-28",end:"2026-10-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-10-07",end:"2026-10-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-10-16",end:"2026-10-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Disrupt Collaboration - phase 1 investory & Ai deployment",goal:"ERP Implementation",level:"Inventory Automation",status:"inprogress",start:"2026-02-02",end:"2026-12-31",owner:"Tech",resource:"",priority:"high",progress:50,notes:"",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-02-02",end:"2026-03-29",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-29",end:"2026-05-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-23",end:"2026-07-17",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-17",end:"2026-09-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-09-10",end:"2026-11-04",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-11-04",end:"2026-12-31",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Cart Drawer & Recommendations",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-01-23",end:"2026-10-30",owner:"Ecom",resource:"Makhdoom",priority:"high",progress:95,notes:"Recommendation widget now fetches only once when the drawer first opens, eliminating redundant re-fetches. Opening the cart drawer (and quick-add) now locks background page scroll.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-01-23",end:"2026-03-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-10",end:"2026-04-25",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-04-25",end:"2026-06-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-10",end:"2026-07-26",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-26",end:"2026-09-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-10",end:"2026-10-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Home Slider & Popular Collections",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-01-23",end:"2026-10-30",owner:"Ecom",resource:"Owais",priority:"high",progress:85,notes:"Slide title, subtitle and button colors now driven by CMS, with a safe fallback to default white. Corrected responsiveness and text alignment (left / center / right).",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-01-23",end:"2026-03-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-10",end:"2026-04-25",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-04-25",end:"2026-06-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-10",end:"2026-07-26",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-26",end:"2026-09-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-10",end:"2026-10-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Navbar — Locale & Country Dropdowns",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-02-11",end:"2026-10-18",owner:"Ecom",resource:"Makhdoom",priority:"high",progress:85,notes:"Dropdown now aligns left when no announcement bar is present (positioning fix). Corrected dropdown button styling.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-02-11",end:"2026-03-24",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-24",end:"2026-05-04",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-04",end:"2026-06-14",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-14",end:"2026-07-25",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-25",end:"2026-09-04",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-04",end:"2026-10-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"PDP Recommendations",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-02-05",end:"2026-10-10",owner:"Ecom",resource:"Owais",priority:"high",progress:85,notes:"Fixed blog-page header dropdown background and text colors in the sticky/scrolled state. Slider cards now hold consistent min-heights across breakpoints, so cards no longer jump.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-02-05",end:"2026-03-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-18",end:"2026-04-28",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-04-28",end:"2026-06-08",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-08",end:"2026-07-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-19",end:"2026-08-29",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-29",end:"2026-10-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Forms & Inputs - phone validation & country dropdown",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-02-23",end:"2026-10-27",owner:"Ecom",resource:"Owais",priority:"high",progress:85,notes:"Phone input field now spans full width. Adjusted form-builder input padding and country-code dropdown width.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-02-23",end:"2026-04-05",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-04-05",end:"2026-05-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-16",end:"2026-06-26",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-26",end:"2026-08-06",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-08-06",end:"2026-09-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-16",end:"2026-10-27",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Map on Shopify checkout / Google Maps geocode - KSA Checkout v2",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-04-01",end:"2026-06-30",owner:"Operations",resource:"Makhdoom",priority:"high",progress:90,notes:"Return Prime mapping now completed. Testing finished — ready for go-live.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-04-01",end:"2026-04-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-04-16",end:"2026-05-01",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-01",end:"2026-05-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-05-16",end:"2026-05-31",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-05-31",end:"2026-06-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-06-15",end:"2026-06-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Paymob",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-02-01",end:"2026-10-30",owner:"Tech",resource:"Muzammil",priority:"high",progress:0,notes:"Payment gateway integration. (Proposed timeline.)",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-09-01",end:"2026-09-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-09-10",end:"2026-09-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-09-19",end:"2026-09-28",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-09-28",end:"2026-10-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-10-07",end:"2026-10-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-10-16",end:"2026-10-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Klaviyo / CRM Migration",goal:"Customer Experience & Retention",level:"Retention optimisation",status:"inprogress",start:"2026-05-01",end:"2026-09-30",owner:"CRM (Waj)",resource:"",priority:"high",progress:45,notes:"13/7: Waj proposing to export data from MoEngage and use Shopify data to merge across to Klaviyo. Blocker: Data migration approach for MoEngage legacy sign-ups unresolved",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-05-01",end:"2026-05-26",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-05-26",end:"2026-06-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-06-20",end:"2026-07-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-15",end:"2026-08-09",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-08-09",end:"2026-09-03",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-03",end:"2026-09-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Back in Stock",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-04-01",end:"2026-08-15",owner:"Ecom",resource:"Makhdoom / Owais",priority:"medium",progress:90,notes:"20/5: Brought forward to meet business expectation of 1st July. Go-live now planned 15/8.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-04-01",end:"2026-04-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-04-23",end:"2026-05-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-15",end:"2026-06-06",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-06",end:"2026-06-28",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-06-28",end:"2026-07-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-07-20",end:"2026-08-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Primus",goal:"Customer Experience & Retention",level:"Conversion optimisation",status:"inprogress",start:"2026-03-02",end:"2026-09-30",owner:"Tech",resource:"",priority:"high",progress:90,notes:"In review — end date passed, confirm sign-off.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-03-02",end:"2026-04-06",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-04-06",end:"2026-05-11",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-11",end:"2026-06-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-15",end:"2026-07-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-20",end:"2026-08-24",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-24",end:"2026-09-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Laravel 11 to 12 upgrade",goal:"Customer Experience & Retention",level:"Infrastructure Updates",status:"inprogress",start:"2026-07-24",end:"2026-09-07",owner:"Tech",resource:"Owais / Muzammil",priority:"high",progress:80,notes:"",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-07-24",end:"2026-07-31",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-07-31",end:"2026-08-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-08-07",end:"2026-08-14",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-08-14",end:"2026-08-21",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-08-21",end:"2026-08-28",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-28",end:"2026-09-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Implemented CI/CD on API server and auto testing",goal:"Customer Experience & Retention",level:"Infrastructure Updates",status:"inprogress",start:"2026-07-24",end:"2026-08-07",owner:"Tech",resource:"Owais / Muzammil",priority:"medium",progress:75,notes:"",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-07-24",end:"2026-07-26",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-07-26",end:"2026-07-28",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-07-28",end:"2026-07-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-30",end:"2026-08-01",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-08-01",end:"2026-08-03",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-03",end:"2026-08-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"SEO",goal:"Customer Discovery & Attribution",level:"Discovery",status:"inprogress",start:"2026-05-01",end:"2026-12-31",owner:"Digital",resource:"Makhdoom",priority:"high",progress:30,notes:"Roadmap defined: DISRUPT, SEO Consultant working through details",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-05-01",end:"2026-06-10",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-06-10",end:"2026-07-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-07-20",end:"2026-08-29",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-08-29",end:"2026-10-08",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-10-08",end:"2026-11-17",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-11-17",end:"2026-12-31",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"CAPI Phase 2 - Microservices migration; Meta, Snapchat, AppsFlyer, TikTok",goal:"Customer Discovery & Attribution",level:"Attribution",status:"inprogress",start:"2026-03-13",end:"2026-09-30",owner:"Ecom",resource:"Owais / Makdhoom",priority:"high",progress:90,notes:"Microservices migration; Meta, Snapchat, AppsFlyer, TikTok.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-03-13",end:"2026-04-15",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-04-15",end:"2026-05-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-05-18",end:"2026-06-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-20",end:"2026-07-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-23",end:"2026-08-25",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-25",end:"2026-09-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Blog enhancement",goal:"Customer Discovery & Attribution",level:"Discovery",status:"inprogress",start:"2026-07-15",end:"2026-07-20",owner:"Ecom",resource:"Owais",priority:"medium",progress:95,notes:"Each blog category on the blog homepage showcases older blogs, needs to be set to latest. Each category page features only 15 blogs, the rest aren't visible — likely a pagination issue.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-07-15",end:"2026-07-16",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-07-16",end:"2026-07-17",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-07-17",end:"2026-07-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-18",end:"2026-07-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-19",end:"2026-07-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Store locator management tool",goal:"Customer Discovery & Attribution",level:"Discovery",status:"inprogress",start:"2026-04-22",end:"2026-10-30",owner:"Ecom",resource:"Makhdoom",priority:"high",progress:90,notes:"Days ago team wanted to revamp the store locator.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-04-22",end:"2026-05-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-05-23",end:"2026-06-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-06-23",end:"2026-07-24",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-07-24",end:"2026-08-24",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-08-24",end:"2026-09-24",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-09-24",end:"2026-10-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Grant Thornton Audit",goal:"Business Ops",level:"Compliance",status:"inprogress",start:"2026-02-02",end:"2026-09-30",owner:"Finance",resource:"",priority:"high",progress:90,notes:"",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-02-02",end:"2026-03-14",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-03-14",end:"2026-04-23",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-04-23",end:"2026-06-02",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-06-02",end:"2026-07-12",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-07-12",end:"2026-08-21",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-08-21",end:"2026-09-30",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+{id:cid(),name:"KSA E-invoicing",goal:"Business Ops",level:"Compliance",status:"inprogress",start:"2026-09-19",end:"2026-12-18",owner:"",resource:"",priority:"medium",progress:0,notes:"Added by request. Placeholder dates (2026-09-19 to 2026-12-18) and Goal/Level tag (Business Ops / Compliance, inferred from the regulatory nature of KSA e-invoicing) — please confirm and adjust.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-09-19",end:"2026-10-04",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-10-04",end:"2026-10-19",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2026-10-19",end:"2026-11-03",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2026-11-03",end:"2026-11-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2026-11-18",end:"2026-12-03",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2026-12-03",end:"2026-12-18",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Inventory Command Centre",goal:"Business Ops",level:"Operations",status:"planned",start:"2026-12-07",end:"2027-03-07",owner:"",resource:"",priority:"medium",progress:0,notes:"Added by request. Placeholder dates (2026-12-07 to 2027-03-07, a 90-day window from today), status (Planned), and Goal/Level tag (Business Ops / Operations, inferred from the project name) — please confirm and adjust.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-12-07",end:"2026-12-22",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-12-22",end:"2027-01-06",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2027-01-06",end:"2027-01-21",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2027-01-21",end:"2027-02-05",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2027-02-05",end:"2027-02-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2027-02-20",end:"2027-03-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+    {id:cid(),name:"Trade Dashboard",goal:"Business Intel",level:"Business Intel",status:"planned",start:"2026-12-07",end:"2027-03-07",owner:"",resource:"",priority:"medium",progress:0,notes:"Added by request. Placeholder dates (2026-12-07 to 2027-03-07, a 90-day window from today), status (Planned), and Goal/Level tag (Business Intel, inferred from the project name) — please confirm and adjust.",tasks:[{id:cid(),name:"Scope & requirements confirmed",owner:"",status:"backlog",start:"2026-12-07",end:"2026-12-22",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Design / planning",owner:"",status:"backlog",start:"2026-12-22",end:"2027-01-06",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Build / execution",owner:"",status:"backlog",start:"2027-01-06",end:"2027-01-21",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Testing / QA",owner:"",status:"backlog",start:"2027-01-21",end:"2027-02-05",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Stakeholder review & sign-off",owner:"",status:"backlog",start:"2027-02-05",end:"2027-02-20",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."},{id:cid(),name:"Deployment / go-live & close-out",owner:"",status:"backlog",start:"2027-02-20",end:"2027-03-07",progress:0,notes:"Starter template task — edit name, dates, owner, and status as needed."}]},
+  ];
+
+  let expanded = {};
+  let filters = {search:"", owner:""};
+  let editingProjectId = null;
+  let editingTaskCtx = null; // {projectId, taskId} or {projectId} for add
+  let deletingProjectId = null;
+
+  function isoOffset(days){
+    const d = new Date();
+    d.setDate(d.getDate()+days);
+    return d.toISOString().slice(0,10);
+  }
+  function escapeHtml(s){
+    return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=>t.classList.remove("show"), 2200);
+  }
+  function daysBetween(a,b){ return (b-a)/86400000; }
+  function fmtDateShort(iso){
+    if(!iso) return "";
+    const d = new Date(iso+"T00:00:00");
+    if(isNaN(d.getTime())) return "";
+    return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+  }
+
+  function barPosition(startIso, endIso){
+    if(!startIso || !endIso) return null;
+    const s = new Date(startIso+"T00:00:00");
+    const e = new Date(endIso+"T00:00:00");
+    if(isNaN(s) || isNaN(e)) return null;
+    const clampedStart = s < RANGE_START ? RANGE_START : s;
+    const clampedEnd = e > RANGE_END ? RANGE_END : e;
+    if(clampedEnd <= RANGE_START || clampedStart >= RANGE_END) return null;
+    const left = (daysBetween(RANGE_START, clampedStart)/RANGE_DAYS)*100;
+    const width = Math.max((daysBetween(clampedStart, clampedEnd)/RANGE_DAYS)*100, 1.2);
+    return {left, width};
+  }
+
+  /* ---------------- Filtering ---------------- */
+  function projectMatchesFilters(p){
+    if(filters.owner && p.owner!==filters.owner && p.resource!==filters.owner &&
+       !(p.tasks||[]).some(t=>t.owner===filters.owner)) return false;
+    if(filters.search){
+      const s = filters.search.toLowerCase();
+      const own = (p.tasks||[]).map(t=>t.owner+" "+t.name).join(" ");
+      const hay = (p.name+" "+p.notes+" "+p.owner+" "+p.resource+" "+p.goal+" "+p.level+" "+own).toLowerCase();
+      if(!hay.includes(s)) return false;
+    }
+    return true;
+  }
+  function getFilteredProjects(){
+    return projects.filter(projectMatchesFilters);
+  }
+
+  function refreshOwnerFilterOptions(){
+    const sel = document.getElementById("ownerFilter");
+    const cur = sel.value;
+    const owners = new Set();
+    projects.forEach(p=>{
+      if(p.owner) owners.add(p.owner);
+      if(p.resource) owners.add(p.resource);
+      (p.tasks||[]).forEach(t=>{ if(t.owner) owners.add(t.owner); });
+    });
+    const list = [...owners].sort();
+    sel.innerHTML = '<option value="">All owners</option>' + list.map(o=>`<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
+    sel.value = list.includes(cur) ? cur : "";
+  }
+
+  /* ---------------- Stats ---------------- */
+  function renderStats(){
+    const allTasks = projects.flatMap(p=>p.tasks||[]);
+    const taskCounts = {backlog:0, planned:0, inprogress:0, done:0};
+    allTasks.forEach(t=>{ if(taskCounts[t.status]!=null) taskCounts[t.status]++; });
+    const el = document.getElementById("statsRow");
+    el.innerHTML = `
+      <div class="stat"><div class="num">${projects.length}</div><div class="lbl">In progress projects</div></div>
+      <div class="stat"><div class="num">${allTasks.length}</div><div class="lbl">Total tasks</div></div>
+      <div class="stat st-done"><div class="num">${taskCounts.done}</div><div class="lbl">Tasks done</div></div>
+      <div class="stat st-inprogress"><div class="num">${taskCounts.inprogress}</div><div class="lbl">Tasks in progress</div></div>
+      <div class="stat st-backlog"><div class="num">${taskCounts.backlog + taskCounts.planned}</div><div class="lbl">Tasks not started</div></div>
+    `;
+  }
+
+  /* ---------------- Gantt render ---------------- */
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  function renderTodayLine(){
+    const today = new Date();
+    const pos = barPosition(today.toISOString().slice(0,10), isoOffset(1));
+    if(!pos) return "";
+    return `<div class="today-line" style="left:${pos.left}%;"></div>`;
+  }
+
+  function renderGantt(){
+    const container = document.getElementById("ganttView");
+    if(projects.length===0){
+      container.innerHTML = `<div class="empty"><h3>No projects yet</h3><p>Add a project to start tracking it here.</p>
+        <button class="btn btn-accent" onclick="document.getElementById('addProjectBtn').click()">+ Add project</button></div>`;
+      return;
+    }
+    const list = getFilteredProjects();
+    if(list.length===0){
+      container.innerHTML = `<div class="empty"><h3>No projects match these filters</h3><p>Try clearing search or the owner filter.</p></div>`;
+      return;
+    }
+
+    let html = `<div class="gantt-wrap">
+      <div class="gantt-ruler">
+        <div class="label-spacer"></div>
+        <div class="months">${MONTHS.map(m=>`<div class="month-cell">${m} '${String(YEAR).slice(2)}</div>`).join("")}</div>
+      </div>`;
+
+    list.forEach(p=>{
+      const meta = STATUS_META[p.status] || STATUS_META.backlog;
+      const isOpen = !!expanded[p.id];
+      const tasks = p.tasks || [];
+      const doneCount = tasks.filter(t=>t.status==="done").length;
+      const pos = barPosition(p.start, p.end);
+      const canDeleteProject = p.status === "done";
+
+      html += `<div class="gantt-row project-row" data-project-row="${p.id}">
+        <div class="row-label">
+          <div class="label-top">
+            <button class="chevron" data-toggle="${p.id}">${isOpen ? "▼" : "▶"}</button>
+            <span class="row-title">${escapeHtml(p.name)}</span>
+          </div>
+          <div class="label-meta">
+            <span class="pill ${meta.pillClass}">${meta.label}</span>
+            <span class="tag">${escapeHtml(p.level||p.goal||"—")}</span>
+            ${p.end ? `<span class="deadline-badge">Deadline: ${fmtDateShort(p.end)}</span>` : ""}
+            <span class="task-count-badge">${doneCount}/${tasks.length} tasks</span>
+            <div class="label-actions">
+              <button class="icon-btn" data-edit-project="${p.id}" title="Edit project">✎</button>
+              <button class="icon-btn" data-delete-project="${p.id}" title="${canDeleteProject?'Delete project':'Only Done projects can be deleted'}" ${canDeleteProject?'':'disabled style="opacity:.35;cursor:not-allowed;"'}>🗑</button>
+            </div>
+          </div>
+        </div>
+        <div class="row-track">
+          ${renderTodayLine()}
+          ${pos ? `<div class="gantt-bar ${meta.barClass}" style="left:${pos.left}%;width:${pos.width}%;" data-edit-project="${p.id}" title="${escapeHtml(p.name)} — ${p.progress}%">
+            <div class="bar-progress" style="width:${p.progress}%;"></div>
+            <span class="bar-label">${p.progress}%</span>
+          </div>` : `<span class="no-dates-note">No dates set</span>`}
+        </div>
+      </div>`;
+
+      if(isOpen){
+        tasks.forEach(t=>{
+          const tmeta = STATUS_META[t.status] || STATUS_META.backlog;
+          const tpos = barPosition(t.start, t.end);
+          html += `<div class="gantt-row task-row" data-task-row="${t.id}">
+            <div class="row-label task-label">
+              <div class="label-top">
+                <span class="row-title task-title">${escapeHtml(t.name)}</span>
+              </div>
+              <div class="label-meta">
+                <span class="pill ${tmeta.pillClass}">${tmeta.label}</span>
+                ${t.owner ? `<span class="owner-txt">${escapeHtml(t.owner)}</span>` : ""}
+                <div class="label-actions">
+                  <button class="icon-btn" data-edit-task="${p.id}|${t.id}" title="Edit task">✎</button>
+                  <button class="icon-btn" data-delete-task="${p.id}|${t.id}" title="Delete task">🗑</button>
+                </div>
+              </div>
+            </div>
+            <div class="row-track">
+              ${renderTodayLine()}
+              ${tpos ? `<div class="gantt-bar ${tmeta.barClass}" style="left:${tpos.left}%;width:${tpos.width}%;" data-edit-task="${p.id}|${t.id}" title="${escapeHtml(t.name)} — ${t.progress}%">
+                <div class="bar-progress" style="width:${t.progress}%;"></div>
+                <span class="bar-label">${t.progress}%</span>
+              </div>` : `<span class="no-dates-note">No dates set</span>`}
+            </div>
+          </div>`;
+        });
+        html += `<div class="gantt-row add-task-row">
+          <div class="row-label">
+            <button class="add-task-btn" data-add-task="${p.id}">+ Add task</button>
+          </div>
+          <div class="row-track">${renderTodayLine()}</div>
+        </div>`;
+      }
+    });
+
+    html += `</div>`;
+    container.innerHTML = html;
+
+    // wire interactions
+    container.querySelectorAll("[data-toggle]").forEach(btn=>{
+      btn.addEventListener("click",(e)=>{
+        e.stopPropagation();
+        const id = btn.dataset.toggle;
+        expanded[id] = !expanded[id];
+        renderGantt();
+      });
+    });
+    container.querySelectorAll("[data-edit-project]").forEach(el=>{
+      el.addEventListener("click",(e)=>{
+        e.stopPropagation();
+        openProjectModal(el.dataset.editProject || el.getAttribute("data-edit-project"));
+      });
+    });
+    container.querySelectorAll("[data-delete-project]").forEach(el=>{
+      el.addEventListener("click",(e)=>{
+        e.stopPropagation();
+        if(el.disabled) return;
+        openDeleteConfirm(el.dataset.deleteProject);
+      });
+    });
+    container.querySelectorAll("[data-edit-task]").forEach(el=>{
+      el.addEventListener("click",(e)=>{
+        e.stopPropagation();
+        const [pid, tid] = el.dataset.editTask.split("|");
+        openTaskModal(pid, tid);
+      });
+    });
+    container.querySelectorAll("[data-delete-task]").forEach(el=>{
+      el.addEventListener("click",(e)=>{
+        e.stopPropagation();
+        const [pid, tid] = el.dataset.deleteTask.split("|");
+        deleteTask(pid, tid);
+      });
+    });
+    container.querySelectorAll("[data-add-task]").forEach(el=>{
+      el.addEventListener("click",(e)=>{
+        e.stopPropagation();
+        openTaskModal(el.dataset.addTask, null);
+      });
+    });
+  }
+
+  function renderAll(){
+    refreshOwnerFilterOptions();
+    renderStats();
+    renderGantt();
+  }
+
+  /* ---------------- Filters wiring ---------------- */
+  document.getElementById("searchInput").addEventListener("input",e=>{ filters.search = e.target.value; renderGantt(); });
+  document.getElementById("ownerFilter").addEventListener("change",e=>{ filters.owner = e.target.value; renderGantt(); });
+  document.getElementById("expandAllBtn").addEventListener("click",()=>{
+    projects.forEach(p=>{ expanded[p.id] = true; });
+    renderGantt();
+  });
+  document.getElementById("collapseAllBtn").addEventListener("click",()=>{
+    expanded = {};
+    renderGantt();
+  });
+
+  /* ---------------- Project modal ---------------- */
+  const projectModalOverlay = document.getElementById("projectModalOverlay");
+  let selectedProjectStatus = "inprogress";
+
+  function setProjectStatus(status){
+    selectedProjectStatus = status;
+    document.querySelectorAll("#pStatusRadioGroup .status-radio").forEach(el=>{
+      el.classList.toggle("selected", el.dataset.status===status);
+    });
+  }
+  document.getElementById("pStatusRadioGroup").addEventListener("click",e=>{
+    const el = e.target.closest(".status-radio");
+    if(!el) return;
+    setProjectStatus(el.dataset.status);
+  });
+  document.getElementById("pf_progress").addEventListener("input",e=>{
+    const v = parseInt(e.target.value,10);
+    document.getElementById("pf_progress_val").textContent = v+"%";
+    setProjectStatus(v===0 ? "backlog" : v===100 ? "done" : "inprogress");
+  });
+
+  function openProjectModal(id){
+    editingProjectId = id || null;
+    const p = id ? projects.find(x=>x.id===id) : null;
+    document.getElementById("projectModalTitle").textContent = p ? "Edit project" : "Add project";
+    document.getElementById("projectModalHint").textContent = p ? "Editing “"+p.name+"”" : "";
+    document.getElementById("projectModalHint").style.color = "var(--ink-soft)";
+    document.getElementById("pf_name").style.borderColor = "";
+    const delBtn = document.getElementById("projectDeleteBtn");
+    if(p && p.status === "done"){
+      delBtn.style.display = ""; delBtn.disabled = false; delBtn.title = "";
+      delBtn.style.opacity = "1"; delBtn.style.cursor = "pointer";
+    } else if(p){
+      delBtn.style.display = ""; delBtn.disabled = true;
+      delBtn.title = "Only projects marked Done can be deleted";
+      delBtn.style.opacity = ".4"; delBtn.style.cursor = "not-allowed";
+    } else {
+      delBtn.style.display = "none";
+    }
+    document.getElementById("pf_name").value = p ? p.name : "";
+    document.getElementById("pf_goal").value = p ? p.goal : "";
+    document.getElementById("pf_level").value = p ? p.level : "";
+    document.getElementById("pf_notes").value = p ? (p.notes||"") : "";
+    document.getElementById("pf_start").value = p ? (p.start||"") : isoOffset(0);
+    document.getElementById("pf_end").value = p ? (p.end||"") : isoOffset(60);
+    document.getElementById("pf_owner").value = p ? (p.owner||"") : "";
+    document.getElementById("pf_resource").value = p ? (p.resource||"") : "";
+    document.getElementById("pf_priority").value = p ? p.priority : "medium";
+    document.getElementById("pf_progress").value = p ? p.progress : 0;
+    document.getElementById("pf_progress_val").textContent = (p ? p.progress : 0)+"%";
+    setProjectStatus(p ? p.status : "inprogress");
+    projectModalOverlay.classList.add("open");
+    document.getElementById("pf_name").focus();
+  }
+  document.getElementById("addProjectBtn").addEventListener("click",()=>openProjectModal(null));
+  document.getElementById("projectModalCloseBtn").addEventListener("click", closeProjectModal);
+  document.getElementById("projectCancelBtn").addEventListener("click", closeProjectModal);
+  projectModalOverlay.addEventListener("click",e=>{ if(e.target===projectModalOverlay) closeProjectModal(); });
+  function closeProjectModal(){ projectModalOverlay.classList.remove("open"); }
+
+  document.getElementById("projectSaveBtn").addEventListener("click",()=>{
+    const name = document.getElementById("pf_name").value.trim();
+    if(!name){
+      document.getElementById("pf_name").style.borderColor = "var(--danger)";
+      document.getElementById("projectModalHint").textContent = "Project name is required.";
+      document.getElementById("projectModalHint").style.color = "var(--danger)";
+      return;
+    }
+    let start = document.getElementById("pf_start").value;
+    let end = document.getElementById("pf_end").value;
+    if(start && end && end < start){ const t=start; start=end; end=t; }
+
+    const data = {
+      name,
+      goal: document.getElementById("pf_goal").value.trim(),
+      level: document.getElementById("pf_level").value.trim(),
+      notes: document.getElementById("pf_notes").value.trim(),
+      status: selectedProjectStatus,
+      start: start || "",
+      end: end || "",
+      owner: document.getElementById("pf_owner").value.trim(),
+      resource: document.getElementById("pf_resource").value.trim(),
+      priority: document.getElementById("pf_priority").value,
+      progress: parseInt(document.getElementById("pf_progress").value,10),
+    };
+
+    if(editingProjectId){
+      const idx = projects.findIndex(p=>p.id===editingProjectId);
+      projects[idx] = {...projects[idx], ...data};
+      showToast("Project updated");
+    } else {
+      projects.push({id:cid(), ...data, tasks:[]});
+      showToast("Project added");
+    }
+    closeProjectModal();
+    renderAll();
+  });
+
+  /* ---------------- Delete confirm (projects) ---------------- */
+  const confirmOverlay = document.getElementById("confirmOverlay");
+  function openDeleteConfirm(id){
+    const p = projects.find(x=>x.id===id);
+    if(!p) return;
+    if(p.status !== "done"){
+      showToast("Only projects marked Done can be deleted");
+      return;
+    }
+    deletingProjectId = id;
+    document.getElementById("confirmProjectName").textContent = p.name;
+    confirmOverlay.classList.add("open");
+  }
+  document.getElementById("confirmCloseBtn").addEventListener("click", closeConfirm);
+  document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+  confirmOverlay.addEventListener("click",e=>{ if(e.target===confirmOverlay) closeConfirm(); });
+  function closeConfirm(){ confirmOverlay.classList.remove("open"); deletingProjectId=null; }
+  document.getElementById("confirmDeleteBtn").addEventListener("click",()=>{
+    const p = projects.find(x=>x.id===deletingProjectId);
+    if(!p || p.status !== "done"){
+      showToast("Only projects marked Done can be deleted");
+      closeConfirm();
+      return;
+    }
+    projects = projects.filter(pr=>pr.id!==deletingProjectId);
+    delete expanded[deletingProjectId];
+    showToast("Project deleted");
+    closeConfirm();
+    renderAll();
+  });
+  document.getElementById("projectDeleteBtn").addEventListener("click",()=>{
+    if(!editingProjectId) return;
+    const p = projects.find(x=>x.id===editingProjectId);
+    if(!p || p.status !== "done") return;
+    closeProjectModal();
+    openDeleteConfirm(editingProjectId);
+  });
+
+  /* ---------------- Task modal ---------------- */
+  const taskModalOverlay = document.getElementById("taskModalOverlay");
+  let selectedTaskStatus = "backlog";
+
+  function setTaskStatus(status){
+    selectedTaskStatus = status;
+    document.querySelectorAll("#tStatusRadioGroup .status-radio").forEach(el=>{
+      el.classList.toggle("selected", el.dataset.status===status);
+    });
+  }
+  document.getElementById("tStatusRadioGroup").addEventListener("click",e=>{
+    const el = e.target.closest(".status-radio");
+    if(!el) return;
+    setTaskStatus(el.dataset.status);
+  });
+  document.getElementById("tf_progress").addEventListener("input",e=>{
+    const v = parseInt(e.target.value,10);
+    document.getElementById("tf_progress_val").textContent = v+"%";
+    setTaskStatus(v===0 ? "backlog" : v===100 ? "done" : "inprogress");
+  });
+
+  function openTaskModal(projectId, taskId){
+    const project = projects.find(p=>p.id===projectId);
+    if(!project) return;
+    editingTaskCtx = {projectId, taskId: taskId || null};
+    const task = taskId ? (project.tasks||[]).find(t=>t.id===taskId) : null;
+    document.getElementById("taskModalTitle").textContent = task ? "Edit task" : "Add task";
+    document.getElementById("taskModalHint").textContent = "For “"+project.name+"”";
+    document.getElementById("taskModalHint").style.color = "var(--ink-soft)";
+    document.getElementById("tf_name").style.borderColor = "";
+    const delBtn = document.getElementById("taskDeleteBtn");
+    delBtn.style.display = task ? "" : "none";
+    document.getElementById("tf_name").value = task ? task.name : "";
+    document.getElementById("tf_owner").value = task ? (task.owner||"") : "";
+    document.getElementById("tf_start").value = task ? (task.start||"") : "";
+    document.getElementById("tf_end").value = task ? (task.end||"") : "";
+    document.getElementById("tf_progress").value = task ? task.progress : 0;
+    document.getElementById("tf_progress_val").textContent = (task ? task.progress : 0)+"%";
+    document.getElementById("tf_notes").value = task ? (task.notes||"") : "";
+    setTaskStatus(task ? task.status : "backlog");
+    taskModalOverlay.classList.add("open");
+    document.getElementById("tf_name").focus();
+  }
+  document.getElementById("taskModalCloseBtn").addEventListener("click", closeTaskModal);
+  document.getElementById("taskCancelBtn").addEventListener("click", closeTaskModal);
+  taskModalOverlay.addEventListener("click",e=>{ if(e.target===taskModalOverlay) closeTaskModal(); });
+  function closeTaskModal(){ taskModalOverlay.classList.remove("open"); editingTaskCtx = null; }
+
+  document.getElementById("taskSaveBtn").addEventListener("click",()=>{
+    const name = document.getElementById("tf_name").value.trim();
+    if(!name){
+      document.getElementById("tf_name").style.borderColor = "var(--danger)";
+      document.getElementById("taskModalHint").textContent = "Task name is required.";
+      document.getElementById("taskModalHint").style.color = "var(--danger)";
+      return;
+    }
+    if(!editingTaskCtx) return;
+    const project = projects.find(p=>p.id===editingTaskCtx.projectId);
+    if(!project) return;
+    let start = document.getElementById("tf_start").value;
+    let end = document.getElementById("tf_end").value;
+    if(start && end && end < start){ const t=start; start=end; end=t; }
+
+    const data = {
+      name,
+      owner: document.getElementById("tf_owner").value.trim(),
+      status: selectedTaskStatus,
+      start: start || "",
+      end: end || "",
+      progress: parseInt(document.getElementById("tf_progress").value,10),
+      notes: document.getElementById("tf_notes").value.trim(),
+    };
+
+    project.tasks = project.tasks || [];
+    if(editingTaskCtx.taskId){
+      const idx = project.tasks.findIndex(t=>t.id===editingTaskCtx.taskId);
+      project.tasks[idx] = {...project.tasks[idx], ...data};
+      showToast("Task updated");
+    } else {
+      project.tasks.push({id:cid(), ...data});
+      showToast("Task added");
+    }
+    closeTaskModal();
+    renderAll();
+  });
+  document.getElementById("taskDeleteBtn").addEventListener("click",()=>{
+    if(!editingTaskCtx || !editingTaskCtx.taskId) return;
+    deleteTask(editingTaskCtx.projectId, editingTaskCtx.taskId);
+    closeTaskModal();
+  });
+
+  function deleteTask(projectId, taskId){
+    const project = projects.find(p=>p.id===projectId);
+    if(!project) return;
+    project.tasks = (project.tasks||[]).filter(t=>t.id!==taskId);
+    showToast("Task deleted");
+    renderAll();
+  }
+
+  /* ---------------- GitHub sync ---------------- */
+  const GH_STORAGE_KEY = "squatwolf_gantt_gh_config";
+
+  function ghConfig(){
+    try{
+      const raw = localStorage.getItem(GH_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(err){ return null; }
+  }
+  function ghSaveConfig(cfg){
+    try{ localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(cfg)); }catch(err){ /* storage unavailable */ }
+  }
+  function ghClearConfig(){
+    try{ localStorage.removeItem(GH_STORAGE_KEY); }catch(err){ /* ignore */ }
+  }
+  function utf8ToB64(str){
+    return btoa(Array.from(new TextEncoder().encode(str)).map(b=>String.fromCharCode(b)).join(""));
+  }
+  function b64ToUtf8(b64){
+    const bin = atob(b64.replace(/\n/g,""));
+    const bytes = Uint8Array.from(bin, c=>c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+  function setGhStatus(msg, kind){
+    const el = document.getElementById("ghStatus");
+    el.innerHTML = msg;
+    el.className = "gh-status" + (kind ? " "+kind : "");
+  }
+  function ghStatusLine(){
+    const cfg = ghConfig();
+    if(!cfg || !cfg.owner || !cfg.repo){
+      setGhStatus('Not connected to GitHub — click <strong>⚙ GitHub</strong> to connect this tracker to a repo.');
+      return;
+    }
+    const when = cfg.lastSynced ? new Date(cfg.lastSynced).toLocaleString() : "never";
+    setGhStatus(`Connected to <strong>${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</strong> · <code>${escapeHtml(cfg.path)}</code> (${escapeHtml(cfg.branch)}) · last synced: ${escapeHtml(when)}`, "ok");
+  }
+
+  function openGhModal(){
+    const cfg = ghConfig() || {};
+    document.getElementById("gh_owner").value = cfg.owner || "";
+    document.getElementById("gh_repo").value = cfg.repo || "";
+    document.getElementById("gh_branch").value = cfg.branch || "main";
+    document.getElementById("gh_path").value = cfg.path || "gantt-data.json";
+    document.getElementById("gh_token").value = cfg.token || "";
+    document.getElementById("ghModalOverlay").classList.add("open");
+  }
+  function closeGhModal(){ document.getElementById("ghModalOverlay").classList.remove("open"); }
+
+  document.getElementById("ghSettingsBtn").addEventListener("click", openGhModal);
+  document.getElementById("ghModalCloseBtn").addEventListener("click", closeGhModal);
+  document.getElementById("ghModalCancelBtn").addEventListener("click", closeGhModal);
+  document.getElementById("ghDisconnectBtn").addEventListener("click", ()=>{
+    ghClearConfig();
+    closeGhModal();
+    ghStatusLine();
+    showToast("Disconnected from GitHub");
+  });
+  document.getElementById("ghSaveBtn").addEventListener("click", ()=>{
+    const owner = document.getElementById("gh_owner").value.trim();
+    const repo = document.getElementById("gh_repo").value.trim();
+    const branch = document.getElementById("gh_branch").value.trim() || "main";
+    const path = document.getElementById("gh_path").value.trim() || "gantt-data.json";
+    const token = document.getElementById("gh_token").value.trim();
+    if(!owner || !repo || !token){
+      showToast("Repo owner, repo name, and token are all required");
+      return;
+    }
+    const existing = ghConfig() || {};
+    ghSaveConfig({ owner, repo, branch, path, token, lastSynced: existing.lastSynced || null });
+    closeGhModal();
+    ghStatusLine();
+    showToast("GitHub settings saved");
+  });
+
+  async function ghApi(path, options){
+    const res = await fetch("https://api.github.com"+path, {
+      ...options,
+      headers: {
+        "Accept": "application/vnd.github+json",
+        ...(options && options.headers ? options.headers : {})
+      }
+    });
+    return res;
+  }
+
+  async function ghGetFile(cfg){
+    const res = await ghApi(`/repos/${cfg.owner}/${cfg.repo}/contents/${encodeURIComponent(cfg.path).replace(/%2F/g,"/")}?ref=${encodeURIComponent(cfg.branch)}`, {
+      headers: { "Authorization": `Bearer ${cfg.token}` }
+    });
+    if(res.status === 404) return null;
+    if(!res.ok) throw new Error(`GitHub read failed (${res.status})`);
+    return res.json();
+  }
+
+  async function syncToGithub(){
+    const cfg = ghConfig();
+    if(!cfg || !cfg.owner || !cfg.repo || !cfg.token){ openGhModal(); return; }
+    setGhStatus("Syncing to GitHub…");
+    try{
+      const existing = await ghGetFile(cfg);
+      const payload = { title: document.getElementById("trackerTitle").textContent, projects, savedAt: new Date().toISOString() };
+      const body = {
+        message: `Update tracker data — ${new Date().toISOString()}`,
+        content: utf8ToB64(JSON.stringify(payload, null, 2)),
+        branch: cfg.branch
+      };
+      if(existing && existing.sha) body.sha = existing.sha;
+      const res = await ghApi(`/repos/${cfg.owner}/${cfg.repo}/contents/${encodeURIComponent(cfg.path).replace(/%2F/g,"/")}`, {
+        method: "PUT",
+        headers: {
+          "Authorization": `Bearer ${cfg.token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      });
+      if(!res.ok){
+        const errBody = await res.json().catch(()=>({}));
+        throw new Error(errBody.message || `GitHub write failed (${res.status})`);
+      }
+      cfg.lastSynced = new Date().toISOString();
+      ghSaveConfig(cfg);
+      ghStatusLine();
+      showToast("Synced to GitHub");
+    }catch(err){
+      setGhStatus("Sync failed: " + escapeHtml(err.message || String(err)), "err");
+      showToast("GitHub sync failed — see status line for details");
+    }
+  }
+
+  async function loadFromGithub(silent){
+    const cfg = ghConfig();
+    if(!cfg || !cfg.owner || !cfg.repo){
+      if(!silent) openGhModal();
+      return;
+    }
+    if(!silent) setGhStatus("Loading latest from GitHub…");
+    try{
+      const file = await ghGetFile(cfg);
+      if(!file){
+        if(!silent) showToast("No data file found in that repo yet — Sync to GitHub to create it");
+        ghStatusLine();
+        return;
+      }
+      const json = b64ToUtf8(file.content);
+      const payload = JSON.parse(json);
+      if(Array.isArray(payload.projects)){
+        projects = payload.projects.map(p=>({...p, id: p.id || cid(), tasks:(p.tasks||[]).map(t=>({...t, id: t.id || cid()}))}));
+        if(payload.title) document.getElementById("trackerTitle").textContent = payload.title;
+        expanded = {};
+        renderAll();
+        if(!silent) showToast("Loaded latest from GitHub");
+      } else if(!silent){
+        showToast("That data file doesn't look like a tracker export");
+      }
+      ghStatusLine();
+    }catch(err){
+      if(!silent){
+        setGhStatus("Load failed: " + escapeHtml(err.message || String(err)), "err");
+        showToast("GitHub load failed — see status line for details");
+      }
+    }
+  }
+
+  document.getElementById("ghSyncBtn").addEventListener("click", syncToGithub);
+  document.getElementById("ghLoadBtn").addEventListener("click", ()=>loadFromGithub(false));
+  ghStatusLine();
+  // Best-effort: try to pull the latest saved data on page load if already connected.
+  if(ghConfig() && ghConfig().owner && ghConfig().repo){ loadFromGithub(true); }
+
+  /* ---------------- Export / Import ---------------- */
+  document.getElementById("exportBtn").addEventListener("click",()=>{
+    const payload = { title: document.getElementById("trackerTitle").textContent, projects };
+    const blob = new Blob([JSON.stringify(payload,null,2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "gantt-tracker-export.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Tracker exported");
+  });
+  document.getElementById("importBtn").addEventListener("click",()=>{ document.getElementById("importFile").click(); });
+  document.getElementById("importFile").addEventListener("change",e=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = evt=>{
+      try{
+        const payload = JSON.parse(evt.target.result);
+        if(Array.isArray(payload.projects)){
+          projects = payload.projects.map(p=>({...p, id: p.id || cid(), tasks:(p.tasks||[]).map(t=>({...t, id: t.id || cid()}))}));
+          if(payload.title) document.getElementById("trackerTitle").textContent = payload.title;
+          expanded = {};
+          renderAll();
+          showToast("Tracker imported");
+        } else {
+          showToast("That file doesn't look like a tracker export");
+        }
+      }catch(err){
+        showToast("Couldn't read that file");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById("printBtn").addEventListener("click",()=>{ window.print(); });
+
+  /* ---------------- Init ---------------- */
+  renderAll();
+})();
+</script>
+</body>
+</html>
