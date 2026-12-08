@@ -1,0 +1,2276 @@
+{
+  "title": "In Progress Project Tracker",
+  "projects": [
+    {
+      "id": "p1001",
+      "name": "IRIS Finance",
+      "goal": "OmniChannel",
+      "level": "Business Intel",
+      "status": "inprogress",
+      "start": "2026-09-01",
+      "end": "2026-11-27",
+      "owner": "Tech / Finance",
+      "resource": "",
+      "priority": "high",
+      "progress": 60,
+      "notes": "(Proposed timeline — scope with Finance.)",
+      "tasks": [
+        {
+          "id": "p1002",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-01",
+          "end": "2026-09-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1003",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-15",
+          "end": "2026-09-29",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1004",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-29",
+          "end": "2026-10-13",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1005",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-13",
+          "end": "2026-10-27",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1006",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-27",
+          "end": "2026-11-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1007",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-10",
+          "end": "2026-11-27",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1008",
+      "name": "RISE AI Reconciliation",
+      "goal": "OmniChannel",
+      "level": "Business Intel",
+      "status": "inprogress",
+      "start": "2026-08-03",
+      "end": "2026-12-20",
+      "owner": "Finance (Kavin)",
+      "resource": "",
+      "priority": "high",
+      "progress": 85,
+      "notes": "Get Kavin to look into reconciliation with Finance. (Proposed timeline.)",
+      "tasks": [
+        {
+          "id": "p1009",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-03",
+          "end": "2026-08-12",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1010",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-12",
+          "end": "2026-08-21",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1011",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-21",
+          "end": "2026-08-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1012",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-30",
+          "end": "2026-09-08",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1013",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-08",
+          "end": "2026-09-17",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1014",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-17",
+          "end": "2026-09-28",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1015",
+      "name": "ECom Franchise Setup",
+      "goal": "OmniChannel",
+      "level": "Franchise Expansion & Integration",
+      "status": "done",
+      "start": "2026-02-02",
+      "end": "2026-11-27",
+      "owner": "Ecom",
+      "resource": "Makhdoom / Owais / Muzammil",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Targeted Go Live of October",
+      "tasks": [
+        {
+          "id": "p1016",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-02",
+          "end": "2026-03-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1017",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-19",
+          "end": "2026-05-03",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1018",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-03",
+          "end": "2026-06-17",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1019",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-17",
+          "end": "2026-08-01",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1020",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-01",
+          "end": "2026-09-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1021",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-15",
+          "end": "2026-10-31",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1022",
+      "name": "Power BI Review & Replacement",
+      "goal": "OmniChannel",
+      "level": "Business Intel",
+      "status": "inprogress",
+      "start": "2026-02-02",
+      "end": "2026-12-31",
+      "owner": "Tech",
+      "resource": "",
+      "priority": "medium",
+      "progress": 50,
+      "notes": "Replacement of Power BI to be replaced with new visualisation and business intel dashboards",
+      "tasks": [
+        {
+          "id": "p1023",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-02",
+          "end": "2026-03-29",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1024",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-29",
+          "end": "2026-05-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1025",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-23",
+          "end": "2026-07-17",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1026",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-17",
+          "end": "2026-09-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1027",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-10",
+          "end": "2026-11-04",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1028",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-04",
+          "end": "2026-12-31",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1029",
+      "name": "Phase 1 — AWS infra + microservices architecture + Shopify data syncing",
+      "goal": "OmniChannel",
+      "level": "Integration Layer",
+      "status": "done",
+      "start": "2026-01-15",
+      "end": "2026-09-25",
+      "owner": "Tech",
+      "resource": "Owais / Furqan / Muzammil",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Integration Foundation/Infra. Paginated Shopify sync, SyncCursorManager, CatalogMetafield. 2 stores connected.",
+      "tasks": [
+        {
+          "id": "p1030",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-01-15",
+          "end": "2026-02-26",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1031",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-26",
+          "end": "2026-04-09",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1032",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-09",
+          "end": "2026-05-21",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1033",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-21",
+          "end": "2026-07-02",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1034",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-02",
+          "end": "2026-08-13",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1035",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-13",
+          "end": "2026-09-25",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1036",
+      "name": "Phase 2 — Market Pricing + Admin Panel + Product Sync Engine, Back in stock",
+      "goal": "OmniChannel",
+      "level": "Integration Layer",
+      "status": "inprogress",
+      "start": "2026-04-21",
+      "end": "2026-09-15",
+      "owner": "Tech",
+      "resource": "Furqan / Makhdoom",
+      "priority": "high",
+      "progress": 90,
+      "notes": "Pick integration for back-in-stock. 6 GCC markets, draft/publish, price list push.",
+      "tasks": [
+        {
+          "id": "p1037",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-21",
+          "end": "2026-05-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1038",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-15",
+          "end": "2026-06-08",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1039",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-08",
+          "end": "2026-07-02",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1040",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-02",
+          "end": "2026-07-26",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1041",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-26",
+          "end": "2026-08-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1042",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-19",
+          "end": "2026-09-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1043",
+      "name": "Data Migration to Shopify",
+      "goal": "OmniChannel",
+      "level": "Business Intel",
+      "status": "inprogress",
+      "start": "2026-06-29",
+      "end": "2027-01-23",
+      "owner": "Tech",
+      "resource": "Muzammil",
+      "priority": "high",
+      "progress": 85,
+      "notes": "",
+      "tasks": [
+        {
+          "id": "p1044",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-29",
+          "end": "2026-07-09",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1045",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-09",
+          "end": "2026-07-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1046",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-19",
+          "end": "2026-07-29",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1047",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-29",
+          "end": "2026-08-08",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1048",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-08",
+          "end": "2026-08-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1049",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-18",
+          "end": "2026-08-31",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1050",
+      "name": "Trading Template",
+      "goal": "OmniChannel",
+      "level": "Business Intel",
+      "status": "inprogress",
+      "start": "2026-06-29",
+      "end": "2026-12-18",
+      "owner": "Tech",
+      "resource": "",
+      "priority": "high",
+      "progress": 80,
+      "notes": "",
+      "tasks": [
+        {
+          "id": "p1051",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-29",
+          "end": "2026-07-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1052",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-23",
+          "end": "2026-08-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1053",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-16",
+          "end": "2026-09-09",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1054",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-09",
+          "end": "2026-10-03",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1055",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-03",
+          "end": "2026-10-27",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1056",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-27",
+          "end": "2026-11-21",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1057",
+      "name": "Banking Integrations",
+      "goal": "ERP Implementation",
+      "level": "Banking Integration",
+      "status": "inprogress",
+      "start": "2026-09-01",
+      "end": "2026-12-18",
+      "owner": "Tech / Finance",
+      "resource": "Owais / Muzammil",
+      "priority": "low",
+      "progress": 35,
+      "notes": "Integrate existing and future business bank accounts so incoming payments are automatically reconciled and posted into SAP. (Proposed timeline — depends on SAP/Backbone integration via AlphaPro Phase 2.)",
+      "tasks": [
+        {
+          "id": "p1058",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-01",
+          "end": "2026-09-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1059",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-19",
+          "end": "2026-10-07",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1060",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-07",
+          "end": "2026-10-25",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1061",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-25",
+          "end": "2026-11-12",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1062",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-12",
+          "end": "2026-11-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1063",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-30",
+          "end": "2026-12-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1064",
+      "name": "ALAAN Expense Integration",
+      "goal": "ERP Implementation",
+      "level": "Expense Posting & Reconcilation",
+      "status": "inprogress",
+      "start": "2026-09-01",
+      "end": "2026-12-11",
+      "owner": "Tech / Finance",
+      "resource": "Owais / Muzammil",
+      "priority": "medium",
+      "progress": 20,
+      "notes": "Integration to ALAAN expense management — expenses incurred are automatically posted into SAP. (Proposed timeline — depends on SAP/Backbone integration via AlphaPro Phase 2.)",
+      "tasks": [
+        {
+          "id": "p1065",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-01",
+          "end": "2026-09-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1066",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-10",
+          "end": "2026-09-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1067",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-19",
+          "end": "2026-09-28",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1068",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-28",
+          "end": "2026-10-07",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1069",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-07",
+          "end": "2026-10-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1070",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-16",
+          "end": "2026-10-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1071",
+      "name": "Disrupt Collaboration - phase 1 investory & Ai deployment",
+      "goal": "ERP Implementation",
+      "level": "Inventory Automation",
+      "status": "inprogress",
+      "start": "2026-02-02",
+      "end": "2026-12-31",
+      "owner": "Tech",
+      "resource": "",
+      "priority": "high",
+      "progress": 55,
+      "notes": "",
+      "tasks": [
+        {
+          "id": "p1072",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-02",
+          "end": "2026-03-29",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1073",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-29",
+          "end": "2026-05-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1074",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-23",
+          "end": "2026-07-17",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1075",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-17",
+          "end": "2026-09-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1076",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-10",
+          "end": "2026-11-04",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1077",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-04",
+          "end": "2026-12-31",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1078",
+      "name": "Cart Drawer & Recommendations",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "done",
+      "start": "2026-01-23",
+      "end": "2026-10-30",
+      "owner": "Ecom",
+      "resource": "Makhdoom",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Recommendation widget now fetches only once when the drawer first opens, eliminating redundant re-fetches. Opening the cart drawer (and quick-add) now locks background page scroll.",
+      "tasks": [
+        {
+          "id": "p1079",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-01-23",
+          "end": "2026-03-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1080",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-10",
+          "end": "2026-04-25",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1081",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-25",
+          "end": "2026-06-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1082",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-10",
+          "end": "2026-07-26",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1083",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-26",
+          "end": "2026-09-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1084",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-10",
+          "end": "2026-10-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1085",
+      "name": "Home Slider & Popular Collections",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "done",
+      "start": "2026-01-23",
+      "end": "2026-10-30",
+      "owner": "Ecom",
+      "resource": "Owais",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Slide title, subtitle and button colors now driven by CMS, with a safe fallback to default white. Corrected responsiveness and text alignment (left / center / right).",
+      "tasks": [
+        {
+          "id": "p1086",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-01-23",
+          "end": "2026-03-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1087",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-10",
+          "end": "2026-04-25",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1088",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-25",
+          "end": "2026-06-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1089",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-10",
+          "end": "2026-07-26",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1090",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-26",
+          "end": "2026-09-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1091",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-10",
+          "end": "2026-10-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1092",
+      "name": "Navbar — Locale & Country Dropdowns",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "done",
+      "start": "2026-02-11",
+      "end": "2026-10-18",
+      "owner": "Ecom",
+      "resource": "Makhdoom",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Dropdown now aligns left when no announcement bar is present (positioning fix). Corrected dropdown button styling.",
+      "tasks": [
+        {
+          "id": "p1093",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-11",
+          "end": "2026-03-24",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1094",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-24",
+          "end": "2026-05-04",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1095",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-04",
+          "end": "2026-06-14",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1096",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-14",
+          "end": "2026-07-25",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1097",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-25",
+          "end": "2026-09-04",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1098",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-04",
+          "end": "2026-10-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1099",
+      "name": "PDP Recommendations",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "done",
+      "start": "2026-02-05",
+      "end": "2026-10-10",
+      "owner": "Ecom",
+      "resource": "Owais",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Fixed blog-page header dropdown background and text colors in the sticky/scrolled state. Slider cards now hold consistent min-heights across breakpoints, so cards no longer jump.",
+      "tasks": [
+        {
+          "id": "p1100",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-05",
+          "end": "2026-03-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1101",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-18",
+          "end": "2026-04-28",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1102",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-28",
+          "end": "2026-06-08",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1103",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-08",
+          "end": "2026-07-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1104",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-19",
+          "end": "2026-08-29",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1105",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-29",
+          "end": "2026-10-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1106",
+      "name": "Forms & Inputs - phone validation & country dropdown",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "done",
+      "start": "2026-02-23",
+      "end": "2026-10-27",
+      "owner": "Ecom",
+      "resource": "Owais",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Phone input field now spans full width. Adjusted form-builder input padding and country-code dropdown width.",
+      "tasks": [
+        {
+          "id": "p1107",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-23",
+          "end": "2026-04-05",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1108",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-05",
+          "end": "2026-05-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1109",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-16",
+          "end": "2026-06-26",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1110",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-26",
+          "end": "2026-08-06",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1111",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-06",
+          "end": "2026-09-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1112",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-16",
+          "end": "2026-10-27",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1113",
+      "name": "Map on Shopify checkout / Google Maps geocode - KSA Checkout v2",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "inprogress",
+      "start": "2026-04-01",
+      "end": "2026-06-30",
+      "owner": "Operations",
+      "resource": "Makhdoom",
+      "priority": "high",
+      "progress": 90,
+      "notes": "Return Prime mapping now completed. Testing finished — ready for go-live.",
+      "tasks": [
+        {
+          "id": "p1114",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-01",
+          "end": "2026-04-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1115",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-16",
+          "end": "2026-05-01",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1116",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-01",
+          "end": "2026-05-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1117",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-16",
+          "end": "2026-05-31",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1118",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-31",
+          "end": "2026-06-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1119",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-15",
+          "end": "2026-06-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1120",
+      "name": "Paymob",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "done",
+      "start": "2026-02-01",
+      "end": "2026-10-30",
+      "owner": "Tech",
+      "resource": "Muzammil",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Payment gateway integration. (Proposed timeline.)",
+      "tasks": [
+        {
+          "id": "p1121",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-01",
+          "end": "2026-09-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1122",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-10",
+          "end": "2026-09-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1123",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-19",
+          "end": "2026-09-28",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1124",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-28",
+          "end": "2026-10-07",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1125",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-07",
+          "end": "2026-10-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1126",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-16",
+          "end": "2026-10-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1127",
+      "name": "Klaviyo / CRM Migration",
+      "goal": "Customer Experience & Retention",
+      "level": "Retention optimisation",
+      "status": "inprogress",
+      "start": "2026-05-01",
+      "end": "2026-12-11",
+      "owner": "CRM (Waj)",
+      "resource": "",
+      "priority": "high",
+      "progress": 95,
+      "notes": "13/7: Waj proposing to export data from MoEngage and use Shopify data to merge across to Klaviyo. Blocker: Data migration approach for MoEngage legacy sign-ups unresolved",
+      "tasks": [
+        {
+          "id": "p1128",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-01",
+          "end": "2026-05-26",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1129",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-26",
+          "end": "2026-06-20",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1130",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-20",
+          "end": "2026-07-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1131",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-15",
+          "end": "2026-08-09",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1132",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-09",
+          "end": "2026-09-03",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1133",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-03",
+          "end": "2026-09-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1134",
+      "name": "Back in Stock",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "inprogress",
+      "start": "2026-04-01",
+      "end": "2026-12-14",
+      "owner": "Ecom",
+      "resource": "Makhdoom / Owais",
+      "priority": "medium",
+      "progress": 90,
+      "notes": "20/5: Brought forward to meet business expectation of 1st July. Go-live now planned 15/8.",
+      "tasks": [
+        {
+          "id": "p1135",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-01",
+          "end": "2026-04-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1136",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-23",
+          "end": "2026-05-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1137",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-15",
+          "end": "2026-06-06",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1138",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-06",
+          "end": "2026-06-28",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1139",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-28",
+          "end": "2026-07-20",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1140",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-20",
+          "end": "2026-08-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1141",
+      "name": "Primis",
+      "goal": "Customer Experience & Retention",
+      "level": "Conversion optimisation",
+      "status": "inprogress",
+      "start": "2026-03-02",
+      "end": "2026-12-18",
+      "owner": "Tech",
+      "resource": "",
+      "priority": "high",
+      "progress": 90,
+      "notes": "In review — end date passed, confirm sign-off.",
+      "tasks": [
+        {
+          "id": "p1142",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-02",
+          "end": "2026-04-06",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1143",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-06",
+          "end": "2026-05-11",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1144",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-11",
+          "end": "2026-06-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1145",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-15",
+          "end": "2026-07-20",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1146",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-20",
+          "end": "2026-08-24",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1147",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-24",
+          "end": "2026-09-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1148",
+      "name": "Laravel 11 to 12 upgrade",
+      "goal": "Customer Experience & Retention",
+      "level": "Infrastructure Updates",
+      "status": "done",
+      "start": "2026-07-24",
+      "end": "2026-09-07",
+      "owner": "Tech",
+      "resource": "Owais / Muzammil",
+      "priority": "high",
+      "progress": 100,
+      "notes": "",
+      "tasks": [
+        {
+          "id": "p1149",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-24",
+          "end": "2026-07-31",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1150",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-31",
+          "end": "2026-08-07",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1151",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-07",
+          "end": "2026-08-14",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1152",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-14",
+          "end": "2026-08-21",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1153",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-21",
+          "end": "2026-08-28",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1154",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-28",
+          "end": "2026-09-07",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1155",
+      "name": "Implemented CI/CD on API server and auto testing",
+      "goal": "Customer Experience & Retention",
+      "level": "Infrastructure Updates",
+      "status": "done",
+      "start": "2026-07-24",
+      "end": "2026-10-23",
+      "owner": "Tech",
+      "resource": "Owais / Muzammil",
+      "priority": "medium",
+      "progress": 75,
+      "notes": "",
+      "tasks": [
+        {
+          "id": "p1156",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-24",
+          "end": "2026-07-26",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1157",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-26",
+          "end": "2026-07-28",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1158",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-28",
+          "end": "2026-07-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1159",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-30",
+          "end": "2026-08-01",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1160",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-01",
+          "end": "2026-08-03",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1161",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-03",
+          "end": "2026-08-07",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1162",
+      "name": "SEO",
+      "goal": "Customer Discovery & Attribution",
+      "level": "Discovery",
+      "status": "inprogress",
+      "start": "2026-05-01",
+      "end": "2026-12-31",
+      "owner": "Digital",
+      "resource": "Makhdoom",
+      "priority": "high",
+      "progress": 30,
+      "notes": "Roadmap defined: DISRUPT, SEO Consultant working through details",
+      "tasks": [
+        {
+          "id": "p1163",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-01",
+          "end": "2026-06-10",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1164",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-10",
+          "end": "2026-07-20",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1165",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-20",
+          "end": "2026-08-29",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1166",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-29",
+          "end": "2026-10-08",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1167",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-08",
+          "end": "2026-11-17",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1168",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-17",
+          "end": "2026-12-31",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1169",
+      "name": "CAPI Phase 2 - Microservices migration; Meta, Snapchat, AppsFlyer, TikTok",
+      "goal": "Customer Discovery & Attribution",
+      "level": "Attribution",
+      "status": "inprogress",
+      "start": "2026-03-13",
+      "end": "2026-09-30",
+      "owner": "Ecom",
+      "resource": "Owais / Makdhoom",
+      "priority": "high",
+      "progress": 90,
+      "notes": "Microservices migration; Meta, Snapchat, AppsFlyer, TikTok.",
+      "tasks": [
+        {
+          "id": "p1170",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-13",
+          "end": "2026-04-15",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1171",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-15",
+          "end": "2026-05-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1172",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-18",
+          "end": "2026-06-20",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1173",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-20",
+          "end": "2026-07-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1174",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-23",
+          "end": "2026-08-25",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1175",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-25",
+          "end": "2026-09-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1176",
+      "name": "Blog enhancement",
+      "goal": "Customer Discovery & Attribution",
+      "level": "Discovery",
+      "status": "done",
+      "start": "2026-07-15",
+      "end": "2026-09-25",
+      "owner": "Ecom",
+      "resource": "Owais",
+      "priority": "medium",
+      "progress": 100,
+      "notes": "Each blog category on the blog homepage showcases older blogs, needs to be set to latest. Each category page features only 15 blogs, the rest aren't visible — likely a pagination issue.",
+      "tasks": [
+        {
+          "id": "p1177",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-15",
+          "end": "2026-07-16",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1178",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-16",
+          "end": "2026-07-17",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1179",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-17",
+          "end": "2026-07-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1180",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-18",
+          "end": "2026-07-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1181",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-19",
+          "end": "2026-07-20",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1182",
+      "name": "Store locator management tool",
+      "goal": "Customer Discovery & Attribution",
+      "level": "Discovery",
+      "status": "done",
+      "start": "2026-04-22",
+      "end": "2026-10-30",
+      "owner": "Ecom",
+      "resource": "Makhdoom",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Days ago team wanted to revamp the store locator.",
+      "tasks": [
+        {
+          "id": "p1183",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-22",
+          "end": "2026-05-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1184",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-05-23",
+          "end": "2026-06-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1185",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-23",
+          "end": "2026-07-24",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1186",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-24",
+          "end": "2026-08-24",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1187",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-24",
+          "end": "2026-09-24",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1188",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-24",
+          "end": "2026-10-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1189",
+      "name": "Grant Thornton Audit",
+      "goal": "Business Ops",
+      "level": "Compliance",
+      "status": "done",
+      "start": "2026-02-02",
+      "end": "2026-09-30",
+      "owner": "Finance",
+      "resource": "",
+      "priority": "high",
+      "progress": 100,
+      "notes": "",
+      "tasks": [
+        {
+          "id": "p1190",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-02-02",
+          "end": "2026-03-14",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1191",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-03-14",
+          "end": "2026-04-23",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1192",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-04-23",
+          "end": "2026-06-02",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1193",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-06-02",
+          "end": "2026-07-12",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1194",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-07-12",
+          "end": "2026-08-21",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1195",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-08-21",
+          "end": "2026-09-30",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1196",
+      "name": "KSA E-invoicing",
+      "goal": "Business Ops",
+      "level": "Compliance",
+      "status": "done",
+      "start": "2026-09-19",
+      "end": "2026-12-18",
+      "owner": "",
+      "resource": "",
+      "priority": "medium",
+      "progress": 100,
+      "notes": "Added by request. Placeholder dates (2026-09-19 to 2026-12-18) and Goal/Level tag (Business Ops / Compliance, inferred from the regulatory nature of KSA e-invoicing) — please confirm and adjust.",
+      "tasks": [
+        {
+          "id": "p1197",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-09-19",
+          "end": "2026-10-04",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1198",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-04",
+          "end": "2026-10-19",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1199",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-10-19",
+          "end": "2026-11-03",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1200",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-03",
+          "end": "2026-11-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1201",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-11-18",
+          "end": "2026-12-03",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1202",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-12-03",
+          "end": "2026-12-18",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    },
+    {
+      "id": "p1203",
+      "name": "Inventory Command Centre",
+      "goal": "Business Ops",
+      "level": "Operations",
+      "status": "done",
+      "start": "2026-09-18",
+      "end": "2026-12-18",
+      "owner": "",
+      "resource": "",
+      "priority": "high",
+      "progress": 100,
+      "notes": "Added by request. Placeholder dates (2026-12-07 to 2027-03-07, a 90-day window from today), status (Planned), and Goal/Level tag (Business Ops / Operations, inferred from the project name) — please confirm and adjust.",
+      "tasks": [
+        {
+          "id": "p1204",
+          "name": "Scope & requirements confirmed",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-12-07",
+          "end": "2026-12-22",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1205",
+          "name": "Design / planning",
+          "owner": "",
+          "status": "backlog",
+          "start": "2026-12-22",
+          "end": "2027-01-06",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1206",
+          "name": "Build / execution",
+          "owner": "",
+          "status": "backlog",
+          "start": "2027-01-06",
+          "end": "2027-01-21",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1207",
+          "name": "Testing / QA",
+          "owner": "",
+          "status": "backlog",
+          "start": "2027-01-21",
+          "end": "2027-02-05",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1208",
+          "name": "Stakeholder review & sign-off",
+          "owner": "",
+          "status": "backlog",
+          "start": "2027-02-05",
+          "end": "2027-02-20",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        },
+        {
+          "id": "p1209",
+          "name": "Deployment / go-live & close-out",
+          "owner": "",
+          "status": "backlog",
+          "start": "2027-02-20",
+          "end": "2027-03-07",
+          "progress": 0,
+          "notes": "Starter template task — edit name, dates, owner, and status as needed."
+        }
+      ]
+    }
+  ],
+  "savedAt": "2026-12-08T12:16:16.474Z"
+}
