@@ -77,6 +77,15 @@
   .stat.st-backlog .num{color:var(--st-backlog);}
 
   /* ---------- Filters ---------- */
+  .status-chips{display:flex;gap:6px;flex-wrap:wrap;width:100%;}
+  .chip{font-family:var(--font-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:5px 11px;border-radius:100px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink-soft);cursor:pointer;}
+  .chip:hover{border-color:var(--ink-soft);}
+  .chip .n{opacity:.7;margin-left:4px;}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .chip.active[data-status="done"]{background:var(--st-done);border-color:var(--st-done);}
+  .chip.active[data-status="inprogress"]{background:var(--st-progress);border-color:var(--st-progress);}
+  .chip.active[data-status="planned"]{background:var(--st-planned);border-color:var(--st-planned);}
+  .chip.active[data-status="backlog"]{background:var(--st-backlog);border-color:var(--st-backlog);}
   .filters-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line);}
   .search{font-family:var(--font-body);font-size:13px;border:1px solid var(--line-strong);border-radius:8px;padding:8px 12px;background:var(--card);min-width:220px;flex:1;}
   .search:focus{outline:none;border-color:var(--accent);}
@@ -240,6 +249,13 @@
     <div class="filters-row">
       <input type="text" class="search" id="searchInput" placeholder="Search projects, tasks, owners…">
       <select class="filter-select" id="ownerFilter"><option value="">All owners</option></select>
+      <div class="status-chips" id="statusChips">
+        <button class="chip active" data-status="">All</button>
+        <button class="chip" data-status="done">Done</button>
+        <button class="chip" data-status="inprogress">In progress</button>
+        <button class="chip" data-status="planned">Planned</button>
+        <button class="chip" data-status="backlog">Backlog</button>
+      </div>
       <span class="hint-note">Showing 2026 — project bars use real dates from your spreadsheet; task bars use whatever dates you set.</span>
     </div>
 
@@ -511,7 +527,7 @@
   ];
 
   let expanded = {};
-  let filters = {search:"", owner:""};
+  let filters = {search:"", owner:"", status:""};
   let editingProjectId = null;
   let editingTaskCtx = null; // {projectId, taskId} or {projectId} for add
   let deletingProjectId = null;
@@ -553,7 +569,8 @@
   }
 
   /* ---------------- Filtering ---------------- */
-  function projectMatchesFilters(p){
+  function projectMatchesFilters(p, ignoreStatus){
+    if(!ignoreStatus && filters.status && p.status!==filters.status) return false;
     if(filters.owner && p.owner!==filters.owner && p.resource!==filters.owner &&
        !(p.tasks||[]).some(t=>t.owner===filters.owner)) return false;
     if(filters.search){
@@ -565,7 +582,7 @@
     return true;
   }
   function getFilteredProjects(){
-    return projects.filter(projectMatchesFilters);
+    return projects.filter(p=>projectMatchesFilters(p,false));
   }
 
   function refreshOwnerFilterOptions(){
@@ -583,18 +600,30 @@
   }
 
   /* ---------------- Stats ---------------- */
+  const STATUS_LABELS = {done:"Done", inprogress:"In progress", planned:"Planned", backlog:"Backlog"};
   function renderStats(){
-    const allTasks = projects.flatMap(p=>p.tasks||[]);
+    const list = getFilteredProjects();
+    const allTasks = list.flatMap(p=>p.tasks||[]);
     const taskCounts = {backlog:0, planned:0, inprogress:0, done:0};
     allTasks.forEach(t=>{ if(taskCounts[t.status]!=null) taskCounts[t.status]++; });
+    const projLabel = filters.status ? STATUS_LABELS[filters.status]+" projects" : "Projects";
     const el = document.getElementById("statsRow");
     el.innerHTML = `
-      <div class="stat"><div class="num">${projects.length}</div><div class="lbl">In progress projects</div></div>
+      <div class="stat"><div class="num">${list.length}</div><div class="lbl">${projLabel}</div></div>
       <div class="stat"><div class="num">${allTasks.length}</div><div class="lbl">Total tasks</div></div>
       <div class="stat st-done"><div class="num">${taskCounts.done}</div><div class="lbl">Tasks done</div></div>
       <div class="stat st-inprogress"><div class="num">${taskCounts.inprogress}</div><div class="lbl">Tasks in progress</div></div>
       <div class="stat st-backlog"><div class="num">${taskCounts.backlog + taskCounts.planned}</div><div class="lbl">Tasks not started</div></div>
     `;
+    // chip counts (respect search/owner, ignore the status chip itself)
+    const base = projects.filter(p=>projectMatchesFilters(p,true));
+    document.querySelectorAll("#statusChips .chip").forEach(c=>{
+      const st = c.dataset.status;
+      const n = st ? base.filter(p=>p.status===st).length : base.length;
+      const label = st ? STATUS_LABELS[st] : "All";
+      c.innerHTML = label + '<span class="n">'+n+'</span>';
+      c.classList.toggle("active", filters.status===st);
+    });
   }
 
   /* ---------------- Gantt render ---------------- */
@@ -616,7 +645,7 @@
     }
     const list = getFilteredProjects();
     if(list.length===0){
-      container.innerHTML = `<div class="empty"><h3>No projects match these filters</h3><p>Try clearing search or the owner filter.</p></div>`;
+      container.innerHTML = `<div class="empty"><h3>No projects match these filters</h3><p>Try clearing the search, owner or status filter.</p></div>`;
       return;
     }
 
@@ -647,7 +676,7 @@
             <span class="task-count-badge">${doneCount}/${tasks.length} tasks</span>
             <div class="label-actions">
               <button class="icon-btn" data-edit-project="${p.id}" title="Edit project">✎</button>
-              <button class="icon-btn" data-delete-project="${p.id}" title="${canDeleteProject?'Delete project':'Only Done projects can be deleted'}" ${canDeleteProject?'':'disabled style="opacity:.35;cursor:not-allowed;"'}>🗑</button>
+              <button class="icon-btn" data-delete-project="${p.id}" title="${canDeleteProject?'Delete project':'Only Done projects can be deleted — set status to Done first'}" ${canDeleteProject?'':'aria-disabled="true" style="opacity:.35;cursor:not-allowed;"'}>🗑</button>
             </div>
           </div>
         </div>
@@ -717,7 +746,6 @@
     container.querySelectorAll("[data-delete-project]").forEach(el=>{
       el.addEventListener("click",(e)=>{
         e.stopPropagation();
-        if(el.disabled) return;
         openDeleteConfirm(el.dataset.deleteProject);
       });
     });
@@ -750,8 +778,13 @@
   }
 
   /* ---------------- Filters wiring ---------------- */
-  document.getElementById("searchInput").addEventListener("input",e=>{ filters.search = e.target.value; renderGantt(); });
-  document.getElementById("ownerFilter").addEventListener("change",e=>{ filters.owner = e.target.value; renderGantt(); });
+  document.getElementById("searchInput").addEventListener("input",e=>{ filters.search = e.target.value; renderStats(); renderGantt(); });
+  document.getElementById("ownerFilter").addEventListener("change",e=>{ filters.owner = e.target.value; renderStats(); renderGantt(); });
+  document.getElementById("statusChips").addEventListener("click",e=>{
+    const c = e.target.closest(".chip"); if(!c) return;
+    filters.status = c.dataset.status;
+    renderStats(); renderGantt();
+  });
   document.getElementById("expandAllBtn").addEventListener("click",()=>{
     projects.forEach(p=>{ expanded[p.id] = true; });
     renderGantt();
@@ -794,7 +827,7 @@
       delBtn.style.display = ""; delBtn.disabled = false; delBtn.title = "";
       delBtn.style.opacity = "1"; delBtn.style.cursor = "pointer";
     } else if(p){
-      delBtn.style.display = ""; delBtn.disabled = true;
+      delBtn.style.display = ""; delBtn.disabled = false;
       delBtn.title = "Only projects marked Done can be deleted";
       delBtn.style.opacity = ".4"; delBtn.style.cursor = "not-allowed";
     } else {
@@ -865,7 +898,7 @@
     const p = projects.find(x=>x.id===id);
     if(!p) return;
     if(p.status !== "done"){
-      showToast("Only projects marked Done can be deleted");
+      showToast("Only projects marked Done can be deleted — open the project and set its status to Done first");
       return;
     }
     deletingProjectId = id;
@@ -892,7 +925,8 @@
   document.getElementById("projectDeleteBtn").addEventListener("click",()=>{
     if(!editingProjectId) return;
     const p = projects.find(x=>x.id===editingProjectId);
-    if(!p || p.status !== "done") return;
+    if(!p) return;
+    if(p.status !== "done"){ showToast("Only projects marked Done can be deleted — set status to Done and save first"); return; }
     closeProjectModal();
     openDeleteConfirm(editingProjectId);
   });
