@@ -2300,7 +2300,22 @@
       "priority": "medium",
       "progress": 0,
       "tasks": []
+    },
+    {
+      "id": "p1217",
+      "name": "SECURE.COM DISRUPT",
+      "goal": "Security",
+      "level": "Security",
+      "notes": "",
+      "status": "inprogress",
+      "start": "2026-12-14",
+      "end": "2027-02-12",
+      "owner": "",
+      "resource": "",
+      "priority": "medium",
+      "progress": 10,
+      "tasks": []
     }
   ],
-  "savedAt": "2026-12-14T11:49:40.356Z"
+  "savedAt": "2026-12-14T11:50:28.847Z"
 }
